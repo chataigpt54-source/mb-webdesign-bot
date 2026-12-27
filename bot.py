@@ -1,8 +1,9 @@
+import io
 import json
 import os
+import random
 import urllib.error
 import urllib.request
-import io
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -13,18 +14,20 @@ ROOT = Path(__file__).resolve().parent
 STATE_PATH = ROOT / "state" / "scheduler.json"
 POSTS_PATH = ROOT / "posts.json"
 ASSETS = ROOT / "assets"
+LOGO_PATH = ASSETS / "mb_logo.png"
 TIMEZONE = ZoneInfo("Asia/Tehran")
-LOCAL_POST_HOURS = (0, 1, 3, 4, 6, 8, 9, 11, 12, 14, 16, 17, 19, 20, 22)
 
-# Modern color palettes
-PALETTES = [
-    {"bg": [(15, 23, 42), (30, 41, 59)], "accent": (56, 189, 248), "text": (248, 250, 252), "muted": (148, 163, 184)},
-    {"bg": [(17, 24, 39), (31, 41, 55)], "accent": (139, 92, 246), "text": (243, 244, 246), "muted": (156, 163, 175)},
-    {"bg": [(7, 15, 28), (15, 23, 42)], "accent": (34, 211, 238), "text": (241, 245, 249), "muted": (148, 163, 184)},
-    {"bg": [(20, 20, 35), (35, 30, 50)], "accent": (244, 114, 182), "text": (250, 250, 250), "muted": (180, 180, 200)},
-    {"bg": [(10, 25, 47), (20, 40, 70)], "accent": (52, 211, 153), "text": (240, 253, 244), "muted": (134, 239, 172)},
-    {"bg": [(28, 25, 23), (41, 37, 36)], "accent": (251, 146, 60), "text": (255, 247, 237), "muted": (253, 186, 116)},
-]
+# MB brand palette. Every layout stays inside this identity, while the
+# composition and accent balance change from topic to topic.
+NAVY = (5,  24,  45)
+NAVY_2 = (10, 39, 65)
+TEAL = (42, 158, 163)
+TEAL_LIGHT = (177, 225, 218)
+GOLD = (232, 171, 65)
+PAPER = (244, 249, 249)
+WHITE = (250, 252, 252)
+INK = (9, 28, 47)
+MUTED = (119, 145, 158)
 
 TOPIC_ICONS = {
     "Visual hierarchy": "◆",
@@ -37,13 +40,32 @@ TOPIC_ICONS = {
     "Attract Clients": "★",
 }
 
+# A topic gets a stable visual family. The batch number then varies the
+# composition slightly, without turning every post into the same template.
+TOPIC_STYLES = {
+    "Visual hierarchy": "layers",
+    "UI/UX": "interface",
+    "CSS": "geometry",
+    "JavaScript": "orbit",
+    "HTML": "frame",
+    "AI Tools": "network",
+    "Graphic Design": "canvas",
+    "Attract Clients": "spotlight",
+}
+STYLE_CYCLE = ["layers", "interface", "geometry", "orbit",
+               "frame", "network", "canvas", "spotlight"]
+
+LOCAL_POST_HOURS = (0, 1, 3, 4, 6, 8, 9, 11, 12, 14, 16, 17, 19, 20, 22)
+
 
 def ensure_fonts():
-    """Download Vazirmatn fonts if missing."""
-    ASSETS.mkdir(exist_ok=True)
+    """Download Vazirmatn fonts when they are not already in assets/."""
+    ASSETS.mkdir(parents=True, exist_ok=True)
     fonts = {
-        "Vazirmatn-Regular.ttf": "https://github.com/rastikerdar/vazirmatn/raw/master/fonts/ttf/Vazirmatn-Regular.ttf",
-        "Vazirmatn-Bold.ttf": "https://github.com/rastikerdar/vazirmatn/raw/master/fonts/ttf/Vazirmatn-Bold.ttf",
+        "Vazirmatn-Regular.ttf":
+            "https://github.com/rastikerdar/vazirmatn/raw/master/fonts/ttf/Vazirmatn-Regular.ttf",
+        "Vazirmatn-Bold.ttf":
+            "https://github.com/rastikerdar/vazirmatn/raw/master/fonts/ttf/Vazirmatn-Bold.ttf",
     }
     for name, url in fonts.items():
         path = ASSETS / name
@@ -51,8 +73,8 @@ def ensure_fonts():
             print(f"Downloading font: {name}")
             try:
                 urllib.request.urlretrieve(url, path)
-            except Exception as e:
-                print(f"Warning: could not download {name}: {e}")
+            except Exception as exc:
+                print(f"Warning: could not download {name}: {exc}")
 
 
 def load_font(name: str, size: int):
@@ -62,132 +84,226 @@ def load_font(name: str, size: int):
     return ImageFont.load_default()
 
 
-def create_gradient(size, colors):
-    width, height = size
-    base = Image.new("RGB", size, colors[0])
-    top = Image.new("RGB", size, colors[1])
-    mask = Image.new("L", size)
-    data = []
-    for y in range(height):
-        data.extend([int(255 * (y / height))] * width)
-    mask.putdata(data)
-    base.paste(top, (0, 0), mask)
-    return base
+def text_width(draw, text, font, language):
+    kwargs = {"direction": "rtl", "language": "fa"} if language == "FA" else {}
+    try:
+        box = draw.textbbox((0, 0), text, font=font, **kwargs)
+    except (TypeError, ValueError):
+        box = draw.textbbox((0, 0), text, font=font)
+    return box[2] - box[0]
 
 
-def wrap_text(text, font, max_width, draw):
-    words = text.split()
-    lines = []
-    current = ""
-    for w in words:
-        test = (current + " " + w).strip()
-        bbox = draw.textbbox((0, 0), test, font=font)
-        if bbox[2] - bbox[0] <= max_width:
-            current = test
+def draw_text(draw, xy, text, font, fill, language, anchor=None):
+    kwargs = {"direction": "rtl", "language": "fa"} if language == "FA" else {}
+    if anchor:
+        kwargs["anchor"] = anchor
+    try:
+        draw.text(xy, text, font=font, fill=fill, **kwargs)
+    except (TypeError, ValueError):
+        draw.text(xy, text, font=font, fill=fill, anchor=anchor)
+
+
+def wrap_text(text, font, max_width, draw, language):
+    words = str(text).split()
+    lines, current = [], ""
+    for word in words:
+        candidate = (current + " " + word).strip()
+        if text_width(draw, candidate, font, language) <= max_width:
+            current = candidate
         else:
             if current:
                 lines.append(current)
-            current = w
+            current = word
     if current:
         lines.append(current)
     return lines
 
 
-def create_poster(topic: str, batch_number: int, language: str) -> bytes:
-    """Create a beautiful 1080x1080 poster and return PNG bytes."""
-    ensure_fonts()
+def rounded_panel(draw, box, radius, fill, outline=None, width=1):
+    draw.rounded_rectangle(box, radius=radius, fill=fill,
+                           outline=outline, width=width)
 
-    width = height = 1080
-    palette = PALETTES[batch_number % len(PALETTES)]
-    accent = palette["accent"]
 
-    # Background gradient
-    img = create_gradient((width, height), palette["bg"])
+def add_logo(img):
+    """Place the original supplied logo unchanged on a clean light tile."""
+    if not LOGO_PATH.exists():
+        print("Logo not found. Add the original logo at assets/mb_logo.png")
+        return img
+
+    logo = Image.open(LOGO_PATH).convert("RGBA")
+    # Keep the original artwork intact; only scale it proportionally.
+    logo.thumbnail((190, 190), Image.Resampling.LANCZOS)
+    tile = Image.new("RGBA", (218, 218), (244, 249, 249, 255))
+    x = (tile.width - logo.width) // 2
+    y = (tile.height - logo.height) // 2
+    tile.alpha_composite(logo, (x, y))
+    img = img.convert("RGBA")
+    img.alpha_composite(tile, (width_minus(img.width, 250), 32))
+    return img.convert("RGB")
+
+
+def width_minus(width, margin):
+    return max(0, width - margin)
+
+
+def draw_background(style, batch_number):
+    """Build a different branded composition for each visual family."""
+    w = h = 1080
+    img = Image.new("RGB", (w, h), PAPER if batch_number % 2 == 0 else NAVY)
     draw = ImageDraw.Draw(img)
 
-    # Soft decorative circles
-    import random
-    random.seed(batch_number * 17 + (0 if language == "FA" else 1))
-    for _ in range(7):
-        r = random.randint(60, 200)
-        x = random.randint(-80, width + 80)
-        y = random.randint(-80, height + 80)
-        overlay = Image.new("RGBA", (width, height), (0, 0, 0, 0))
-        od = ImageDraw.Draw(overlay)
-        od.ellipse([x - r, y - r, x + r, y + r], fill=(*accent, 14))
-        img = Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB")
-        draw = ImageDraw.Draw(img)
+    if style in ("layers", "canvas", "interface"):
+        # Soft editorial background with oversized brand geometry.
+        draw.ellipse((-260, -310, 460, 410), fill=TEAL_LIGHT)
+        draw.ellipse((-205, -260, 410, 355), outline=TEAL, width=5)
+        draw.ellipse((760, 760, 1290, 1290), fill=NAVY)
+        draw.arc((700, 700, 1250, 1250), 180, 300, fill=TEAL, width=5)
+        for x in range(90, 1000, 72):
+            draw.line((x, 890, x + 170, 890), fill=(222, 235, 234), width=1)
+    else:
+        # Dark premium background with a teal/gold light structure.
+        draw.rectangle((0, 0, 1080, 14), fill=TEAL)
+        draw.ellipse((650, -270, 1270, 350), outline=TEAL, width=5)
+        draw.ellipse((735, -190, 1190, 265), outline=(24, 91, 112), width=3)
+        draw.polygon([(0, 850), (420, 1080), (0, 1080)], fill=NAVY_2)
+        draw.line((0, 850, 420, 1080), fill=TEAL, width=4)
+        draw.ellipse((-220, 770, 250, 1240), outline=GOLD, width=3)
 
-    # Top accent bar
-    draw.rectangle([0, 0, width, 14], fill=accent)
+    return img
 
-    # Topic badge
-    badge_font = load_font("Vazirmatn-Bold.ttf", 28)
+
+def draw_topic_motif(draw, style, accent, dark):
+    """Abstract topic-specific motif; no external stock assets are required."""
+    fg = (226, 242, 242) if dark else (27, 105, 111)
+    faint = (26, 72, 96) if dark else (210, 231, 228)
+
+    if style == "layers":
+        for i in range(4):
+            x, y = 710 + i * 22, 440 + i * 22
+            draw.rounded_rectangle((x, y, x + 230, y + 145), 24,
+                                   outline=fg, width=4)
+    elif style == "interface":
+        rounded_panel(draw, (720, 425, 985, 660), 24, faint, outline=fg, width=4)
+        draw.rectangle((720, 425, 985, 478), fill=accent)
+        for i in range(3):
+            draw.ellipse((745 + i * 27, 444, 758 + i * 27, 457), fill=NAVY)
+        draw.rounded_rectangle((750, 510, 950, 535), 10, fill=fg)
+        draw.rounded_rectangle((750, 555, 900, 575), 10, fill=accent)
+        draw.rounded_rectangle((750, 600, 930, 620), 10, fill=fg)
+    elif style == "geometry":
+        draw.polygon([(850, 410), (1010, 565), (850, 720), (690, 565)],
+                     outline=fg, fill=None)
+        draw.polygon([(850, 465), (955, 565), (850, 665), (745, 565)],
+                     outline=accent, fill=None)
+        draw.line((690, 565, 1010, 565), fill=fg, width=3)
+    elif style == "orbit":
+        for box in ((700, 430, 990, 720), (755, 485, 935, 665), (815, 545, 875, 605)):
+            draw.ellipse(box, outline=fg, width=4)
+        draw.ellipse((830, 420, 865, 455), fill=accent)
+        draw.ellipse((970, 560, 1005, 595), fill=GOLD)
+    elif style == "frame":
+        for inset in (0, 38, 76):
+            draw.rectangle((710 + inset, 430 + inset, 990 - inset, 700 - inset),
+                           outline=fg if inset != 38 else accent, width=4)
+    elif style == "network":
+        nodes = [(740, 475), (920, 445), (990, 590), (835, 700), (700, 640)]
+        for a, b in ((0, 1), (1, 2), (2, 3), (3, 4), (4, 0), (0, 3), (1, 3)):
+            draw.line((*nodes[a], *nodes[b]), fill=fg, width=4)
+        for i, (x, y) in enumerate(nodes):
+            r = 17 if i == 2 else 13
+            draw.ellipse((x-r, y-r, x+r, y+r), fill=accent if i % 2 == 0 else GOLD)
+    elif style == "canvas":
+        draw.rounded_rectangle((710, 440, 995, 700), 28, outline=fg, width=4)
+        draw.ellipse((755, 485, 875, 605), fill=accent)
+        draw.polygon([(850, 665), (940, 510), (985, 665)], fill=GOLD)
+    elif style == "spotlight":
+        draw.ellipse((700, 425, 1010, 735), outline=fg, width=5)
+        draw.ellipse((755, 480, 955, 680), outline=accent, width=5)
+        draw.line((855, 425, 855, 735), fill=fg, width=3)
+        draw.line((700, 580, 1010, 580), fill=fg, width=3)
+
+
+def create_poster(topic: str, batch_number: int, language: str, post=None) -> bytes:
+    """Create a unique 1080x1080 branded poster and return PNG bytes."""
+    ensure_fonts()
+    post = post or {}
+    style = TOPIC_STYLES.get(topic, STYLE_CYCLE[batch_number % len(STYLE_CYCLE)])
+    dark = style not in ("layers", "canvas", "interface")
+    accent = GOLD if batch_number % 4 == 3 else TEAL
+
+    img = draw_background(style, batch_number)
+    draw = ImageDraw.Draw(img)
+    draw_topic_motif(draw, style, accent, dark)
+
+    # Stable topic-specific micro-details make the visual feel intentional.
+    rng = random.Random(f"{topic}-{batch_number}")
+    for _ in range(14):
+        x = rng.randint(55, 1025)
+        y = rng.randint(180, 900)
+        r = rng.choice((3, 4, 6))
+        color = (72, 125, 139) if dark else (188, 218, 213)
+        draw.ellipse((x-r, y-r, x+r, y+r), fill=color)
+
+    # Logo tile uses the supplied original image, not a recreated mark.
+    img = add_logo(img)
+    draw = ImageDraw.Draw(img)
+
+    text_color = WHITE if dark else INK
+    muted = (174, 197, 207) if dark else MUTED
+
+    badge_font = load_font("Vazirmatn-Bold.ttf", 25)
+    title_font = load_font("Vazirmatn-Bold.ttf", 58 if language == "FA" else 54)
+    body_font = load_font("Vazirmatn-Regular.ttf", 29 if language == "FA" else 27)
+    small_font = load_font("Vazirmatn-Regular.ttf", 22)
+
     icon = TOPIC_ICONS.get(topic, "●")
     badge_text = f"{icon}  {topic}"
-    bbox = draw.textbbox((0, 0), badge_text, font=badge_font)
-    tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
-    bx, by = 60, 70
-    pad_x, pad_y = 28, 14
-    draw.rounded_rectangle(
-        [bx, by, bx + tw + pad_x * 2, by + th + pad_y * 2],
-        radius=32,
-        fill=accent,
-    )
-    draw.text((bx + pad_x, by + pad_y - 2), badge_text, font=badge_font, fill=(15, 23, 42))
+    badge_w = text_width(draw, badge_text, badge_font, "EN") + 54
+    badge_x = 64
+    badge_y = 72
+    rounded_panel(draw, (badge_x, badge_y, badge_x + badge_w, badge_y + 62),
+                  28, accent)
+    draw_text(draw, (badge_x + 27, badge_y + 12), badge_text,
+              badge_font, NAVY, "EN")
 
-    # Language badge (small)
-    lang_font = load_font("Vazirmatn-Bold.ttf", 22)
-    lang_text = "فارسی" if language == "FA" else "ENGLISH"
-    lbbox = draw.textbbox((0, 0), lang_text, font=lang_font)
-    ltw = lbbox[2] - lbbox[0]
-    draw.rounded_rectangle(
-        [width - 60 - ltw - 36, 70, width - 60, 70 + 44],
-        radius=22,
-        fill=(30, 41, 59),
-    )
-    draw.text((width - 60 - ltw - 18, 78), lang_text, font=lang_font, fill=accent)
+    language_label = "فارسی" if language == "FA" else "ENGLISH"
+    draw_text(draw, (64, 164), language_label, small_font, muted, language)
 
-    # Main title area
-    title_font = load_font("Vazirmatn-Bold.ttf", 52)
-    # For English we use the topic, for FA we also use topic (posts have separate titles in caption)
-    display_title = topic
+    title = post.get("fa_title" if language == "FA" else "en_title", topic)
+    body = post.get("fa_body" if language == "FA" else "en_body", "")
+    title_lines = wrap_text(title, title_font, 610, draw, language)[:3]
 
-    lines = wrap_text(display_title, title_font, width - 140, draw)
-    y = 280
-    for line in lines[:3]:
-        bbox = draw.textbbox((0, 0), line, font=title_font)
-        tw = bbox[2] - bbox[0]
-        # Center for modern look
-        x = (width - tw) // 2
-        draw.text((x, y), line, font=title_font, fill=palette["text"])
-        y += 70
+    # Text occupies a dedicated left/central column; motif stays on the right.
+    title_y = 290
+    for line in title_lines:
+        draw_text(draw, (64, title_y), line, title_font, text_color, language)
+        title_y += 82
 
-    # Accent line under title
-    y += 20
-    line_w = 180
-    draw.rectangle([(width - line_w) // 2, y, (width + line_w) // 2, y + 5], fill=accent)
+    draw.rounded_rectangle((64, title_y + 12, 250, title_y + 19),
+                           radius=3, fill=accent)
 
-    # Daily insight number
-    num_font = load_font("Vazirmatn-Regular.ttf", 26)
-    num_text = f"Daily Insight  ·  {batch_number + 1:02d} / 15"
-    nbbox = draw.textbbox((0, 0), num_text, font=num_font)
-    ntw = nbbox[2] - nbbox[0]
-    draw.text(((width - ntw) // 2, y + 40), num_text, font=num_font, fill=palette["muted"])
+    body_lines = wrap_text(body, body_font, 590, draw, language)[:6]
+    body_y = title_y + 65
+    for line in body_lines:
+        draw_text(draw, (64, body_y), line, body_font, muted, language)
+        body_y += 48
 
-    # Bottom brand bar
-    draw.rectangle([0, height - 110, width, height], fill=(10, 15, 30))
-    brand_font = load_font("Vazirmatn-Bold.ttf", 28)
-    brand = "MB Web Design  •  @MbWebDes"
-    bbbox = draw.textbbox((0, 0), brand, font=brand_font)
-    btw = bbbox[2] - bbbox[0]
-    draw.text(((width - btw) // 2, height - 75), brand, font=brand_font, fill=palette["muted"])
+    # Footer strip and brand signature.
+    footer_y = 940
+    if dark:
+        draw.rounded_rectangle((42, footer_y, 1038, 1040), 28, fill=NAVY_2,
+                               outline=(24, 83, 106), width=2)
+    else:
+        draw.rounded_rectangle((42, footer_y, 1038, 1040), 28, fill=(232, 243, 241),
+                               outline=(196, 221, 216), width=2)
 
-    # Small accent dots
-    draw.ellipse([width - 90, height - 80, width - 70, height - 60], fill=accent)
-    draw.ellipse([70, height - 80, 90, height - 60], fill=accent)
+    footer_color = WHITE if dark else INK
+    brand_font = load_font("Vazirmatn-Bold.ttf", 27)
+    brand = "MB WEB DESIGN  •  @MbWebDes"
+    draw_text(draw, (540, 974), brand, brand_font, footer_color, "EN", anchor="mm")
+    draw.line((90, 1010, 310, 1010), fill=accent, width=3)
+    draw.line((770, 1010, 990, 1010), fill=accent, width=3)
 
-    # Convert to PNG bytes
     buffer = io.BytesIO()
     img.save(buffer, format="PNG", optimize=True)
     return buffer.getvalue()
@@ -204,8 +320,9 @@ def send_photo(token, chat_id, caption, photo_bytes):
     for name, value in fields.items():
         body.extend(f"--{boundary}\r\n".encode())
         body.extend(f'Content-Disposition: form-data; name="{name}"\r\n\r\n'.encode())
-        body.extend(value.encode("utf-8"))
+        body.extend(str(value).encode("utf-8"))
         body.extend(b"\r\n")
+
     body.extend(f"--{boundary}\r\n".encode())
     body.extend(b'Content-Disposition: form-data; name="photo"; filename="poster.png"\r\n')
     body.extend(b"Content-Type: image/png\r\n\r\n")
@@ -226,6 +343,7 @@ def send_photo(token, chat_id, caption, photo_bytes):
         raise RuntimeError(f"Telegram returned HTTP {error.code}: {details}") from error
     except urllib.error.URLError as error:
         raise RuntimeError(f"Could not reach Telegram: {error.reason}") from error
+
     if not result.get("ok"):
         raise RuntimeError(f"Telegram rejected the post: {result}")
 
@@ -244,9 +362,16 @@ def main():
     if not chat_id:
         raise RuntimeError("TELEGRAM_CHAT_ID is missing.")
 
+    if not LOGO_PATH.exists():
+        raise RuntimeError(
+            "Original MB logo is missing. Save it as assets/mb_logo.png "
+            "before running the workflow."
+        )
+
     posts = json.loads(POSTS_PATH.read_text(encoding="utf-8"))
     if len(posts) < 15:
         raise RuntimeError("The post library must contain at least 15 bilingual topics.")
+
     state = json.loads(STATE_PATH.read_text(encoding="utf-8"))
     now = datetime.now(TIMEZONE)
     today = now.date().isoformat()
@@ -262,17 +387,22 @@ def main():
     batch_number = state["next_batch"]
     topic_index = (now.timetuple().tm_yday * 15 + batch_number) % len(posts)
     post = posts[topic_index]
+    topic = post.get("topic", "Graphic Design")
 
     for language, title_key, body_key, tags in (
         ("FA", "fa_title", "fa_body", "#طراحی_وب #رابط_کاربری #UIUX"),
         ("EN", "en_title", "en_body", "#WebDesign #UIUX #DesignTips"),
     ):
-        caption = f"<b>{post[title_key]}</b>\n\n{post[body_key]}\n\n{tags}"
-        poster = create_poster(post["topic"], batch_number, language)
+        caption = (
+            f"<b>{post[title_key]}</b>\n\n"
+            f"{post[body_key]}\n\n{tags}"
+        )
+        poster = create_poster(topic, batch_number, language, post)
         send_photo(token, chat_id, caption, poster)
-        print(f"Published {language} post for {post['topic']}.")
+        print(f"Published {language} post for {topic}.")
 
     state["next_batch"] = batch_number + 1
+    STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
     STATE_PATH.write_text(
         json.dumps(state, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
