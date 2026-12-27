@@ -1,0 +1,212 @@
+[
+  {
+    "topic": "Visual hierarchy",
+    "fa_title": "سلسله‌مراتب بصری؛ راهنمای نگاه کاربر",
+    "fa_body": "در یک صفحه، همه عناصر نباید به یک اندازه توجه بگیرند. با اندازه، وزن قلم و فاصله، ابتدا مهم‌ترین پیام و سپس اقدام بعدی را برجسته کنید. طرح را کوچک کنید؛ اگر اولویت‌ها هنوز روشن‌اند، سلسله‌مراتب شما کار می‌کند.",
+    "en_title": "Visual hierarchy guides the eye",
+    "en_body": "Not every element should compete for attention. Use size, type weight, and spacing to lead with the key message, then the next action. Shrink the layout: if priorities still read clearly, the hierarchy is working."
+  },
+  {
+    "topic": "Whitespace",
+    "fa_title": "فضای خالی، بخشی از طراحی است",
+    "fa_body": "فضای خالی عنصر اضافه نیست؛ رابطه میان محتواها را روشن می‌کند. اطراف بخش‌های مهم فضای تنفس بدهید و فاصله‌های تکرارشونده بسازید. پیش از افزودن یک خط یا آیکون دیگر، بررسی کنید آیا فاصله‌گذاری مسئله را حل می‌کند.",
+    "en_title": "Whitespace is part of the design",
+    "en_body": "Whitespace is not wasted space; it clarifies how content relates. Give important sections room to breathe and use a consistent spacing scale. Before adding another line or icon, see whether spacing solves the problem."
+  },
+  {
+    "topic": "Accessible contrast",
+    "fa_title": "کنتراست رنگ را قابل‌خواندن نگه دارید",
+    "fa_body": "متن خاکستری کم‌رنگ روی پس‌زمینه سفید ظریف به نظر می‌رسد، اما برای بسیاری خوانا نیست. کنتراست متن و پس‌زمینه را با ابزارهای سنجش بررسی کنید و وضعیت را فقط با رنگ نشان ندهید؛ از متن یا آیکون هم کمک بگیرید.",
+    "en_title": "Make color contrast readable",
+    "en_body": "Pale gray on white may look subtle but can be hard to read. Check foreground/background contrast with an accessibility tool, and never communicate status by color alone—add a label or icon."
+  },
+  {
+    "topic": "Color systems",
+    "fa_title": "پالت رنگی را به نقش‌ها وصل کنید",
+    "fa_body": "به‌جای انتخاب رنگ‌های پراکنده، برای پس‌زمینه، متن، مرزها و اقدام اصلی نقش تعریف کنید. سپس رنگ‌های برند را در همان سیستم قرار دهید. این روش هم انسجام رابط را بیشتر می‌کند و هم تغییر تم را ساده‌تر.",
+    "en_title": "Give every color a role",
+    "en_body": "Instead of collecting unrelated swatches, define roles for surfaces, text, borders, and primary actions. Map brand colors into that system. The result is a more consistent interface and an easier path to theming."
+  },
+  {
+    "topic": "Typography",
+    "fa_title": "تایپوگرافی، ابزار تجربه کاربری",
+    "fa_body": "برای متن‌های طولانی، اندازه مناسب و فاصله خطوط کافی انتخاب کنید. تعداد وزن‌های قلم را محدود نگه دارید و تیترها را با مقیاس مشخص بسازید. خوانایی را روی موبایل و با محتوای واقعی بسنجید، نه فقط متن نمونه.",
+    "en_title": "Typography is a UX tool",
+    "en_body": "Give long-form text a comfortable size and line height. Limit the number of type weights and build headings from a deliberate scale. Test readability on mobile with real copy, not placeholder text."
+  },
+  {
+    "topic": "Mobile-first design",
+    "fa_title": "طراحی موبایل‌محور را جدی بگیرید",
+    "fa_body": "از کوچک‌ترین صفحه شروع کنید: محتواهای ضروری، ترتیب خواندن و اقدام اصلی را مشخص کنید. سپس فضا را برای نمایشگر بزرگ‌تر گسترش دهید. این کار کمک می‌کند نسخه موبایل به یک دسکتاپ فشرده و دشوار تبدیل نشود.",
+    "en_title": "Start with the mobile experience",
+    "en_body": "Begin with the smallest screen: identify essential content, reading order, and the primary action. Then expand the layout for larger screens. This avoids turning mobile into a cramped desktop design."
+  },
+  {
+    "topic": "CSS Grid",
+    "fa_title": "CSS Grid برای چیدمان دوبعدی",
+    "fa_body": "وقتی هم ردیف‌ها و هم ستون‌ها اهمیت دارند، Grid انتخاب روشنی است. با `grid-template-columns: repeat(3, minmax(0, 1fr))` ستون‌های هم‌اندازه بسازید و با breakpoint مناسب تعدادشان را کم کنید.",
+    "en_title": "Use CSS Grid for two-dimensional layouts",
+    "en_body": "When both rows and columns matter, Grid is a natural fit. Start with `grid-template-columns: repeat(3, minmax(0, 1fr))`, then reduce the column count at a content-driven breakpoint."
+  },
+  {
+    "topic": "Flexbox",
+    "fa_title": "Flexbox برای ردیف‌ها و هم‌ترازی",
+    "fa_body": "برای نوار ابزار، گروه دکمه‌ها یا چیدمان یک‌بعدی، Flexbox را امتحان کنید. `display: flex; gap: 1rem; align-items: center;` معمولاً از marginهای پراکنده ساده‌تر و قابل‌نگهداری‌تر است.",
+    "en_title": "Reach for Flexbox for one-dimensional layouts",
+    "en_body": "Toolbars, button groups, and single-axis layouts are good Flexbox use cases. `display: flex; gap: 1rem; align-items: center;` is often clearer and easier to maintain than scattered margins."
+  },
+  {
+    "topic": "Semantic HTML",
+    "fa_title": "HTML معنایی از ابتدا درست بسازید",
+    "fa_body": "برای ساختار صفحه از `header`، `nav`، `main` و `footer` استفاده کنید و دکمه را با `button` بسازید، نه یک `div` قابل‌کلیک. معنای درست، دسترس‌پذیری و نگهداری کد را بهتر می‌کند.",
+    "en_title": "Build with semantic HTML",
+    "en_body": "Use `header`, `nav`, `main`, and `footer` to describe page structure. Use a `button` for an action instead of a clickable `div`. Correct semantics improve accessibility and maintainability."
+  },
+  {
+    "topic": "JavaScript interactions",
+    "fa_title": "تعامل‌های JavaScript را قابل‌دسترس بسازید",
+    "fa_body": "برای کنترل‌های سفارشی، وضعیت را فقط در ظاهر نگه ندارید. تغییر باز و بسته بودن را با `aria-expanded` اعلام کنید، امکان کار با صفحه‌کلید را بسنجید و پس از تعامل، بازخورد روشن نشان دهید.",
+    "en_title": "Make JavaScript interactions accessible",
+    "en_body": "Do not keep custom control state only in its visual appearance. Reflect disclosure state with `aria-expanded`, support keyboard use, and provide clear feedback after an interaction."
+  },
+  {
+    "topic": "Accessibility",
+    "fa_title": "دسترس‌پذیری را به پایان پروژه موکول نکنید",
+    "fa_body": "از همان ابتدا ترتیب تیترها، متن جایگزین تصاویر و امکان استفاده با صفحه‌کلید را بررسی کنید. یک دور آزمایش با Tab و تمرکز قابل‌مشاهده، مشکلات مهمی را پیش از انتشار آشکار می‌کند.",
+    "en_title": "Accessibility belongs in every design pass",
+    "en_body": "Check heading order, meaningful image alternatives, and keyboard access from the start. A quick Tab-through with visible focus can reveal important issues before launch."
+  },
+  {
+    "topic": "Usable forms",
+    "fa_title": "فرم خوب، خطا را قابل‌حل می‌کند",
+    "fa_body": "برچسب هر ورودی را همیشه قابل‌مشاهده نگه دارید، قالب مورد انتظار را توضیح دهید و خطا را کنار همان فیلد با راه‌حل بیان کنید. کاربر نباید برای فهمیدن اشتباه خود حدس بزند.",
+    "en_title": "Design forms that help people recover",
+    "en_body": "Keep each field label visible, explain the expected format, and place actionable error guidance beside the field. People should not have to guess what went wrong."
+  },
+  {
+    "topic": "UX research",
+    "fa_title": "پیش از طراحی، سؤال درست بپرسید",
+    "fa_body": "به‌جای پرسیدن «این طرح را دوست دارید؟»، از کاربر بخواهید یک کار واقعی را انجام دهد و مسیرش را توضیح دهد. مشاهده رفتار واقعی، نقاط ابهام را بهتر از سلیقه‌سنجی کلی نشان می‌دهد.",
+    "en_title": "Ask better questions in UX research",
+    "en_body": "Instead of asking whether someone likes a design, ask them to complete a real task and talk through the process. Observed behavior exposes friction better than general preference questions."
+  },
+  {
+    "topic": "Responsive breakpoints",
+    "fa_title": "breakpoint را بر اساس محتوا انتخاب کنید",
+    "fa_body": "نقطه شکست را صرفاً از روی مدل دستگاه تعیین نکنید. عرض را کم کنید تا زمانی که متن، ناوبری یا کارت‌ها دیگر راحت نیستند؛ همان‌جا layout را تغییر دهید.",
+    "en_title": "Choose breakpoints where content needs them",
+    "en_body": "Do not choose breakpoints only by device labels. Narrow the viewport until copy, navigation, or cards stop working comfortably—then change the layout."
+  },
+  {
+    "topic": "Web performance",
+    "fa_title": "سرعت سایت بخشی از تجربه طراحی است",
+    "fa_body": "تصاویر را متناسب با اندازه نمایش خروجی بگیرید، ابعادشان را مشخص کنید و محتوای خارج از دید را lazy-load کنید. پس از هر تغییر بصری، عملکرد را دوباره اندازه بگیرید.",
+    "en_title": "Performance is part of the design",
+    "en_body": "Serve images at appropriate sizes, declare their dimensions, and lazy-load off-screen content. Measure performance again after visual changes; a polished page should still feel fast."
+  },
+  {
+    "topic": "AI design tools",
+    "fa_title": "خروجی ابزار هوش مصنوعی را بازبینی کنید",
+    "fa_body": "ابزارهای هوش مصنوعی می‌توانند برای ایده‌پردازی و نسخه اولیه مفید باشند، اما خروجی را از نظر دقت، مجوز استفاده، دسترس‌پذیری و تناسب با نیاز پروژه بررسی کنید. تصمیم نهایی با طراح است.",
+    "en_title": "Review AI-generated design work",
+    "en_body": "AI tools can help with ideation and first drafts, but review output for accuracy, usage rights, accessibility, and fit with the brief. The designer remains responsible for the final decision."
+  },
+  {
+    "topic": "Better AI prompts",
+    "fa_title": "برای ابزار AI، زمینه و محدودیت بدهید",
+    "fa_body": "در prompt، مخاطب، هدف صفحه، محتوای ضروری و محدودیت برند را مشخص کنید. سپس خروجی را با معیارهای روشن ارزیابی و اصلاح کنید؛ prompt دقیق‌تر جای شناخت کاربر را نمی‌گیرد.",
+    "en_title": "Give AI tools context and constraints",
+    "en_body": "Include the audience, page goal, required content, and brand constraints in a prompt. Evaluate and refine the result against clear criteria; a better prompt does not replace user understanding."
+  },
+  {
+    "topic": "Figma components",
+    "fa_title": "کامپوننت‌های Figma را برای تغییر طراحی کنید",
+    "fa_body": "variantها را برای تفاوت‌های معنادار بسازید، نام‌گذاری را قابل‌فهم نگه دارید و از propertyهای اضافی دوری کنید. کامپوننت خوب استفاده مجدد را ساده می‌کند، نه اینکه هر حالت را پیچیده‌تر کند.",
+    "en_title": "Make Figma components easy to change",
+    "en_body": "Create variants for meaningful differences, use clear names, and avoid unnecessary properties. A good component makes reuse simpler instead of making every state harder to understand."
+  },
+  {
+    "topic": "Design tokens",
+    "fa_title": "با design tokenها انسجام بسازید",
+    "fa_body": "رنگ‌ها، فاصله‌ها و شعاع گوشه‌ها را به مقدارهای نام‌گذاری‌شده تبدیل کنید. یک منبع مشترک، اصلاح سیستم را سریع‌تر می‌کند و اختلاف میان فایل طراحی و CSS را کاهش می‌دهد.",
+    "en_title": "Use design tokens for consistency",
+    "en_body": "Turn colors, spacing, and corner radii into named values. A shared source makes system-wide changes faster and reduces drift between design files and CSS."
+  },
+  {
+    "topic": "Calls to action",
+    "fa_title": "اقدام اصلی را با متن روشن بنویسید",
+    "fa_body": "دکمه‌ای با عنوان «ارسال درخواست» از «ادامه» دقیق‌تر است، چون نتیجه را پیشاپیش توضیح می‌دهد. برای هر بخش یک اقدام اصلی مشخص کنید و آن را با سلسله‌مراتب بصری برجسته سازید.",
+    "en_title": "Make the primary action specific",
+    "en_body": "“Send your request” communicates more than “Continue” because it sets expectations. Give each section one clear primary action and support it with visual hierarchy."
+  },
+  {
+    "topic": "Portfolio case studies",
+    "fa_title": "نمونه‌کار را به داستان حل مسئله تبدیل کنید",
+    "fa_body": "فقط تصویر نهایی را نشان ندهید. مسئله، محدودیت‌ها، تصمیم‌های طراحی و نتیجه قابل‌مشاهده را توضیح دهید. فرایند روشن، ارزش کار شما را برای مشتری بالقوه بهتر بیان می‌کند.",
+    "en_title": "Turn portfolio work into a case study",
+    "en_body": "Do more than show the final screen. Explain the problem, constraints, design decisions, and observable outcome. A clear process helps prospective clients understand your value."
+  },
+  {
+    "topic": "Client briefs",
+    "fa_title": "پروژه را با brief روشن شروع کنید",
+    "fa_body": "هدف کسب‌وکار، مخاطب، صفحات موردنیاز، محتوای آماده، زمان‌بندی و معیار موفقیت را پیش از طراحی ثبت کنید. پرسش‌های روشن در آغاز، از بازکاری و سوءتفاهم در ادامه جلوگیری می‌کند.",
+    "en_title": "Start projects with a clear brief",
+    "en_body": "Record business goals, audience, required pages, available content, timeline, and success measures before design begins. Clear questions up front prevent rework and misunderstandings later."
+  },
+  {
+    "topic": "Project pricing",
+    "fa_title": "قیمت‌گذاری را به دامنه پروژه وصل کنید",
+    "fa_body": "پیش از اعلام قیمت، تعداد صفحه‌ها، امکانات، بازبینی‌ها، تحویل‌ها و پشتیبانی پس از انتشار را مشخص کنید. دامنه شفاف به مشتری کمک می‌کند بداند هزینه دقیقاً شامل چه چیزی است.",
+    "en_title": "Tie project pricing to scope",
+    "en_body": "Define pages, features, revision rounds, deliverables, and post-launch support before quoting. A clear scope helps clients understand exactly what the price includes."
+  },
+  {
+    "topic": "Project proposals",
+    "fa_title": "پیشنهاد پروژه را شفاف و قابل‌اقدام بنویسید",
+    "fa_body": "پیشنهاد حرفه‌ای مسئله مشتری، راه‌حل پیشنهادی، دامنه، زمان‌بندی، هزینه و گام بعدی را روشن می‌کند. وعده‌های مبهم را با تحویل‌دادنی‌های مشخص جایگزین کنید.",
+    "en_title": "Write proposals clients can act on",
+    "en_body": "A useful proposal states the client problem, your approach, scope, timeline, price, and next step. Replace vague promises with specific deliverables."
+  },
+  {
+    "topic": "Graphic design consistency",
+    "fa_title": "هویت بصری را در همه اجزا حفظ کنید",
+    "fa_body": "برای آیکون‌ها، تصاویر و عناصر تزئینی سبک مشترک انتخاب کنید؛ مثلاً وزن خط و میزان جزئیات مشابه. ناهمخوانی سبک‌ها حتی با رنگ‌بندی خوب هم حس یکپارچگی را کاهش می‌دهد.",
+    "en_title": "Keep visual assets in one style",
+    "en_body": "Choose a consistent style for icons, images, and decorative elements—such as similar stroke weight and detail. Mixed visual styles can undermine an otherwise coherent palette."
+  },
+  {
+    "topic": "SEO foundations",
+    "fa_title": "ساختار معنایی به SEO هم کمک می‌کند",
+    "fa_body": "برای هر صفحه عنوان دقیق بنویسید، از headingها با ترتیب منطقی استفاده کنید و متن لینک را توصیفی نگه دارید. این پایه‌ها هم فهم محتوا را برای انسان بهتر می‌کنند و هم به ابزارهای جست‌وجو کمک می‌کنند.",
+    "en_title": "Semantic structure supports SEO",
+    "en_body": "Give each page a specific title, use headings in a logical order, and write descriptive link text. These foundations help people understand content and help search tools interpret it."
+  },
+  {
+    "topic": "Landing pages",
+    "fa_title": "صفحه فرود را حول یک هدف بسازید",
+    "fa_body": "پیام اصلی، شواهد اعتماد و اقدام بعدی باید با یکدیگر هماهنگ باشند. گزینه‌های اضافی را که توجه را از هدف صفحه منحرف می‌کنند حذف کنید و ادعای ارزش پیشنهادی را مشخص بنویسید.",
+    "en_title": "Give landing pages one clear goal",
+    "en_body": "Align the main message, trust signals, and next action. Remove choices that distract from the page goal, and state the value proposition specifically."
+  },
+  {
+    "topic": "UX microcopy",
+    "fa_title": "microcopy خوب، ابهام را کم می‌کند",
+    "fa_body": "متن کوتاه دکمه، راهنما و پیام خطا را با زبان روزمره و دقیق بنویسید. توضیح دهید چه اتفاقی می‌افتد یا کاربر چه کاری می‌تواند انجام دهد؛ لحن جذاب نباید جای وضوح را بگیرد.",
+    "en_title": "Use microcopy to reduce uncertainty",
+    "en_body": "Write button labels, hints, and errors in precise, everyday language. Explain what will happen or what someone can do next; a friendly tone should never replace clarity."
+  },
+  {
+    "topic": "Motion design",
+    "fa_title": "حرکت را با احترام به تنظیمات کاربر بسازید",
+    "fa_body": "انیمیشن باید وضعیت یا رابطه‌ای را توضیح دهد، نه اینکه بی‌دلیل حواس‌پرت کند. برای حرکت‌های غیرضروری، تنظیم `prefers-reduced-motion` را رعایت کنید و نسخه کم‌تحرک ارائه دهید.",
+    "en_title": "Design motion with user preferences in mind",
+    "en_body": "Animation should explain a state or relationship, not distract without purpose. Respect `prefers-reduced-motion` for nonessential motion and provide a reduced-motion experience."
+  },
+  {
+    "topic": "Design handoff",
+    "fa_title": "تحویل طراحی به توسعه را دقیق انجام دهید",
+    "fa_body": "حالت‌های hover، focus، loading، خطا و محتوای بلند را مشخص کنید. فاصله‌ها و رفتار responsive را مستند کنید تا تیم توسعه مجبور به حدس‌زدن جزئیات تجربه نباشد.",
+    "en_title": "Make design handoff actionable",
+    "en_body": "Specify hover, focus, loading, error, and long-content states. Document spacing and responsive behavior so developers do not have to guess how the experience should work."
+  }
+]
