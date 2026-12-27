@@ -16,7 +16,7 @@ class PublisherTests(unittest.TestCase):
                 self.assertTrue(post[field].strip())
 
     def test_poster_is_a_valid_png_with_expected_dimensions(self):
-        poster = bot.create_poster("CSS GRID", 3, "EN")
+        poster = bot.create_poster("CSS GRID", 0, "EN")
         self.assertTrue(poster.startswith(b"\x89PNG\r\n\x1a\n"))
         self.assertEqual(poster[12:16], b"IHDR")
         self.assertEqual(struct.unpack(">II", poster[16:24]), (540, 540))
@@ -31,7 +31,13 @@ class PublisherTests(unittest.TestCase):
             if kind == b"IDAT":
                 image_data.extend(data)
             offset += 12 + length
-        self.assertEqual(len(zlib.decompress(image_data)), 540 * (540 * 3 + 1))
+        raw = zlib.decompress(image_data)
+        self.assertEqual(len(raw), 540 * (540 * 3 + 1))
+        highlight = bytes(bot.PALETTES[0][2])
+        footer_pixel = 517 * (540 * 3 + 1) + 1 + 113 * 3
+        username_pixel = 276 * (540 * 3 + 1) + 1 + 70 * 3
+        self.assertEqual(raw[footer_pixel:footer_pixel + 3], highlight)
+        self.assertEqual(raw[username_pixel:username_pixel + 3], highlight)
 
     def test_scheduler_does_not_exceed_fifteen_daily_batches(self):
         from datetime import datetime

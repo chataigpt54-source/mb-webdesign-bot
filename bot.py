@@ -53,9 +53,11 @@ FONT = {
     "7": ("11111", "00001", "00010", "00100", "01000", "01000", "01000"),
     "8": ("01110", "10001", "10001", "01110", "10001", "10001", "01110"),
     "9": ("01110", "10001", "10001", "01111", "00001", "00001", "01110"),
+    "@": ("01110", "10001", "10111", "10101", "10111", "10000", "01110"),
     "-": ("00000", "00000", "00000", "11111", "00000", "00000", "00000"),
     ":": ("00000", "00100", "00100", "00000", "00100", "00100", "00000"),
     ".": ("00000", "00000", "00000", "00000", "00000", "00110", "00110"),
+    "_": ("00000", "00000", "00000", "00000", "00000", "00000", "11111"),
 }
 PALETTES = (
     ((17, 24, 39), (80, 70, 229), (45, 212, 191)),
@@ -86,6 +88,26 @@ def circle(pixels, cx, cy, radius, color):
         for x in range(max(0, cx - radius), min(WIDTH, cx + radius + 1)):
             if (x - cx) ** 2 + (y - cy) ** 2 <= radius_sq:
                 set_pixel(pixels, x, y, color)
+
+
+def draw_line(pixels, x0, y0, x1, y1, color, width=1):
+    dx = abs(x1 - x0)
+    sx = 1 if x0 < x1 else -1
+    dy = -abs(y1 - y0)
+    sy = 1 if y0 < y1 else -1
+    error = dx + dy
+    while True:
+        for offset in range(-(width // 2), width // 2 + 1):
+            set_pixel(pixels, x0, y0 + offset, color)
+        if x0 == x1 and y0 == y1:
+            break
+        doubled_error = 2 * error
+        if doubled_error >= dy:
+            error += dy
+            x0 += sx
+        if doubled_error <= dx:
+            error += dx
+            y0 += sy
 
 
 def draw_text(pixels, text, x, y, scale, color):
@@ -134,6 +156,7 @@ def png_chunk(kind, data):
 
 def create_poster(topic, batch_number, language):
     background, accent, highlight = PALETTES[batch_number % len(PALETTES)]
+    brand_yellow = (245, 176, 65)
     pixels = bytearray(WIDTH * HEIGHT * 3)
     for y in range(HEIGHT):
         blend = y / HEIGHT
@@ -150,15 +173,21 @@ def create_poster(topic, batch_number, language):
     circle(pixels, 460, 95, 70, accent)
     circle(pixels, 460, 95, 45, background)
     circle(pixels, 460, 95, 20, highlight)
+    draw_text(pixels, "MB", 64, 61, 7, (248, 250, 252))
+    draw_line(pixels, 56, 148, 167, 81, highlight, width=11)
+    for row in range(20):
+        rectangle(pixels, 76 + row // 2, 126 + row, 97, 127 + row, brand_yellow)
 
     rectangle(pixels, 36, 173, 504, 480, (15, 23, 42))
     rectangle(pixels, 36, 173, 44, 480, highlight)
     draw_text(pixels, f"WEB DESIGN / {language}", 68, 209, 3, highlight)
     draw_text(pixels, f"DAILY INSIGHT {batch_number + 1:02d}", 68, 249, 2, (148, 163, 184))
+    draw_text(pixels, "@MBWEBDES", 68, 276, 2, highlight)
     for index, line in enumerate(wrap_title(topic)):
         draw_text(pixels, line, 68, 306 + index * 47, 4, (248, 250, 252))
     draw_text(pixels, "DESIGN WITH PURPOSE", 68, 431, 2, (203, 213, 225))
     rectangle(pixels, 68, 459, 164, 465, accent)
+    draw_text(pixels, "___________ MB ____________", 112, 504, 2, highlight)
 
     raw = bytearray()
     stride = WIDTH * 3
