@@ -1,212 +1,204 @@
 import json
 import os
-import struct
 import urllib.error
 import urllib.request
-import zlib
+import io
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 ROOT = Path(__file__).resolve().parent
 STATE_PATH = ROOT / "state" / "scheduler.json"
 POSTS_PATH = ROOT / "posts.json"
+ASSETS = ROOT / "assets"
 TIMEZONE = ZoneInfo("Asia/Tehran")
 LOCAL_POST_HOURS = (0, 1, 3, 4, 6, 8, 9, 11, 12, 14, 16, 17, 19, 20, 22)
-WIDTH = 540
-HEIGHT = 540
-FONT = {
-    "A": ("01110", "10001", "10001", "11111", "10001", "10001", "10001"),
-    "B": ("11110", "10001", "10001", "11110", "10001", "10001", "11110"),
-    "C": ("01111", "10000", "10000", "10000", "10000", "10000", "01111"),
-    "D": ("11110", "10001", "10001", "10001", "10001", "10001", "11110"),
-    "E": ("11111", "10000", "10000", "11110", "10000", "10000", "11111"),
-    "F": ("11111", "10000", "10000", "11110", "10000", "10000", "10000"),
-    "G": ("01111", "10000", "10000", "10111", "10001", "10001", "01111"),
-    "H": ("10001", "10001", "10001", "11111", "10001", "10001", "10001"),
-    "I": ("11111", "00100", "00100", "00100", "00100", "00100", "11111"),
-    "J": ("00111", "00010", "00010", "00010", "10010", "10010", "01100"),
-    "K": ("10001", "10010", "10100", "11000", "10100", "10010", "10001"),
-    "L": ("10000", "10000", "10000", "10000", "10000", "10000", "11111"),
-    "M": ("10001", "11011", "10101", "10101", "10001", "10001", "10001"),
-    "N": ("10001", "11001", "10101", "10011", "10001", "10001", "10001"),
-    "O": ("01110", "10001", "10001", "10001", "10001", "10001", "01110"),
-    "P": ("11110", "10001", "10001", "11110", "10000", "10000", "10000"),
-    "Q": ("01110", "10001", "10001", "10001", "10101", "10010", "01101"),
-    "R": ("11110", "10001", "10001", "11110", "10100", "10010", "10001"),
-    "S": ("01111", "10000", "10000", "01110", "00001", "00001", "11110"),
-    "T": ("11111", "00100", "00100", "00100", "00100", "00100", "00100"),
-    "U": ("10001", "10001", "10001", "10001", "10001", "10001", "01110"),
-    "V": ("10001", "10001", "10001", "10001", "10001", "01010", "00100"),
-    "W": ("10001", "10001", "10001", "10101", "10101", "10101", "01010"),
-    "X": ("10001", "10001", "01010", "00100", "01010", "10001", "10001"),
-    "Y": ("10001", "10001", "01010", "00100", "00100", "00100", "00100"),
-    "Z": ("11111", "00001", "00010", "00100", "01000", "10000", "11111"),
-    "0": ("01110", "10001", "10011", "10101", "11001", "10001", "01110"),
-    "1": ("00100", "01100", "00100", "00100", "00100", "00100", "01110"),
-    "2": ("01110", "10001", "00001", "00010", "00100", "01000", "11111"),
-    "3": ("11110", "00001", "00001", "01110", "00001", "00001", "11110"),
-    "4": ("00010", "00110", "01010", "10010", "11111", "00010", "00010"),
-    "5": ("11111", "10000", "10000", "11110", "00001", "00001", "11110"),
-    "6": ("01110", "10000", "10000", "11110", "10001", "10001", "01110"),
-    "7": ("11111", "00001", "00010", "00100", "01000", "01000", "01000"),
-    "8": ("01110", "10001", "10001", "01110", "10001", "10001", "01110"),
-    "9": ("01110", "10001", "10001", "01111", "00001", "00001", "01110"),
-    "@": ("01110", "10001", "10111", "10101", "10111", "10000", "01110"),
-    "-": ("00000", "00000", "00000", "11111", "00000", "00000", "00000"),
-    ":": ("00000", "00100", "00100", "00000", "00100", "00100", "00000"),
-    ".": ("00000", "00000", "00000", "00000", "00000", "00110", "00110"),
-    "_": ("00000", "00000", "00000", "00000", "00000", "00000", "11111"),
+
+# Modern color palettes
+PALETTES = [
+    {"bg": [(15, 23, 42), (30, 41, 59)], "accent": (56, 189, 248), "text": (248, 250, 252), "muted": (148, 163, 184)},
+    {"bg": [(17, 24, 39), (31, 41, 55)], "accent": (139, 92, 246), "text": (243, 244, 246), "muted": (156, 163, 175)},
+    {"bg": [(7, 15, 28), (15, 23, 42)], "accent": (34, 211, 238), "text": (241, 245, 249), "muted": (148, 163, 184)},
+    {"bg": [(20, 20, 35), (35, 30, 50)], "accent": (244, 114, 182), "text": (250, 250, 250), "muted": (180, 180, 200)},
+    {"bg": [(10, 25, 47), (20, 40, 70)], "accent": (52, 211, 153), "text": (240, 253, 244), "muted": (134, 239, 172)},
+    {"bg": [(28, 25, 23), (41, 37, 36)], "accent": (251, 146, 60), "text": (255, 247, 237), "muted": (253, 186, 116)},
+]
+
+TOPIC_ICONS = {
+    "Visual hierarchy": "◆",
+    "UI/UX": "✦",
+    "CSS": "◈",
+    "JavaScript": "⚡",
+    "HTML": "⬡",
+    "AI Tools": "◎",
+    "Graphic Design": "◇",
+    "Attract Clients": "★",
 }
-PALETTES = (
-    ((17, 24, 39), (80, 70, 229), (45, 212, 191)),
-    ((18, 32, 50), (14, 116, 144), (125, 211, 252)),
-    ((35, 22, 45), (147, 51, 234), (244, 114, 182)),
-    ((22, 35, 30), (22, 163, 74), (163, 230, 53)),
-    ((40, 29, 18), (217, 119, 6), (253, 224, 71)),
-    ((24, 30, 48), (37, 99, 235), (196, 181, 253)),
-)
 
 
-def set_pixel(pixels, x, y, color):
-    if 0 <= x < WIDTH and 0 <= y < HEIGHT:
-        offset = (y * WIDTH + x) * 3
-        pixels[offset:offset + 3] = bytes(color)
+def ensure_fonts():
+    """Download Vazirmatn fonts if missing."""
+    ASSETS.mkdir(exist_ok=True)
+    fonts = {
+        "Vazirmatn-Regular.ttf": "https://github.com/rastikerdar/vazirmatn/raw/master/fonts/ttf/Vazirmatn-Regular.ttf",
+        "Vazirmatn-Bold.ttf": "https://github.com/rastikerdar/vazirmatn/raw/master/fonts/ttf/Vazirmatn-Bold.ttf",
+    }
+    for name, url in fonts.items():
+        path = ASSETS / name
+        if not path.exists():
+            print(f"Downloading font: {name}")
+            try:
+                urllib.request.urlretrieve(url, path)
+            except Exception as e:
+                print(f"Warning: could not download {name}: {e}")
 
 
-def rectangle(pixels, x0, y0, x1, y1, color):
-    for y in range(max(0, y0), min(HEIGHT, y1)):
-        start = (y * WIDTH + max(0, x0)) * 3
-        end = (y * WIDTH + min(WIDTH, x1)) * 3
-        pixels[start:end] = bytes(color) * ((end - start) // 3)
+def load_font(name: str, size: int):
+    path = ASSETS / name
+    if path.exists():
+        return ImageFont.truetype(str(path), size)
+    return ImageFont.load_default()
 
 
-def circle(pixels, cx, cy, radius, color):
-    radius_sq = radius * radius
-    for y in range(max(0, cy - radius), min(HEIGHT, cy + radius + 1)):
-        for x in range(max(0, cx - radius), min(WIDTH, cx + radius + 1)):
-            if (x - cx) ** 2 + (y - cy) ** 2 <= radius_sq:
-                set_pixel(pixels, x, y, color)
+def create_gradient(size, colors):
+    width, height = size
+    base = Image.new("RGB", size, colors[0])
+    top = Image.new("RGB", size, colors[1])
+    mask = Image.new("L", size)
+    data = []
+    for y in range(height):
+        data.extend([int(255 * (y / height))] * width)
+    mask.putdata(data)
+    base.paste(top, (0, 0), mask)
+    return base
 
 
-def draw_line(pixels, x0, y0, x1, y1, color, width=1):
-    dx = abs(x1 - x0)
-    sx = 1 if x0 < x1 else -1
-    dy = -abs(y1 - y0)
-    sy = 1 if y0 < y1 else -1
-    error = dx + dy
-    while True:
-        for offset in range(-(width // 2), width // 2 + 1):
-            set_pixel(pixels, x0, y0 + offset, color)
-        if x0 == x1 and y0 == y1:
-            break
-        doubled_error = 2 * error
-        if doubled_error >= dy:
-            error += dy
-            x0 += sx
-        if doubled_error <= dx:
-            error += dx
-            y0 += sy
-
-
-def draw_text(pixels, text, x, y, scale, color):
-    cursor = x
-    for character in text.upper():
-        if character == " ":
-            cursor += 4 * scale
-            continue
-        glyph = FONT.get(character)
-        if glyph:
-            for row, bits in enumerate(glyph):
-                for column, bit in enumerate(bits):
-                    if bit == "1":
-                        rectangle(
-                            pixels,
-                            cursor + column * scale,
-                            y + row * scale,
-                            cursor + (column + 1) * scale,
-                            y + (row + 1) * scale,
-                            color,
-                        )
-        cursor += 6 * scale
-    return cursor
-
-
-def wrap_title(title, max_characters=24):
-    words = title.upper().split()
+def wrap_text(text, font, max_width, draw):
+    words = text.split()
     lines = []
-    line = ""
-    for word in words:
-        candidate = f"{line} {word}".strip()
-        if len(candidate) > max_characters and line:
-            lines.append(line)
-            line = word
+    current = ""
+    for w in words:
+        test = (current + " " + w).strip()
+        bbox = draw.textbbox((0, 0), test, font=font)
+        if bbox[2] - bbox[0] <= max_width:
+            current = test
         else:
-            line = candidate
-    if line:
-        lines.append(line)
-    return lines[:3]
+            if current:
+                lines.append(current)
+            current = w
+    if current:
+        lines.append(current)
+    return lines
 
 
-def png_chunk(kind, data):
-    payload = kind + data
-    return struct.pack(">I", len(data)) + payload + struct.pack(">I", zlib.crc32(payload) & 0xFFFFFFFF)
+def create_poster(topic: str, batch_number: int, language: str) -> bytes:
+    """Create a beautiful 1080x1080 poster and return PNG bytes."""
+    ensure_fonts()
 
+    width = height = 1080
+    palette = PALETTES[batch_number % len(PALETTES)]
+    accent = palette["accent"]
 
-def create_poster(topic, batch_number, language):
-    background, accent, highlight = PALETTES[batch_number % len(PALETTES)]
-    brand_yellow = (245, 176, 65)
-    pixels = bytearray(WIDTH * HEIGHT * 3)
-    for y in range(HEIGHT):
-        blend = y / HEIGHT
-        row_color = tuple(
-            int(background[channel] * (1 - blend * 0.28) + accent[channel] * blend * 0.28)
-            for channel in range(3)
-        )
-        start = y * WIDTH * 3
-        pixels[start:start + WIDTH * 3] = bytes(row_color) * WIDTH
+    # Background gradient
+    img = create_gradient((width, height), palette["bg"])
+    draw = ImageDraw.Draw(img)
 
-    for x in range(24, WIDTH, 32):
-        for y in range(24, HEIGHT, 32):
-            set_pixel(pixels, x, y, (70, 82, 107))
-    circle(pixels, 460, 95, 70, accent)
-    circle(pixels, 460, 95, 45, background)
-    circle(pixels, 460, 95, 20, highlight)
-    draw_text(pixels, "MB", 64, 61, 7, (248, 250, 252))
-    draw_line(pixels, 56, 148, 167, 81, highlight, width=11)
-    for row in range(20):
-        rectangle(pixels, 76 + row // 2, 126 + row, 97, 127 + row, brand_yellow)
+    # Soft decorative circles
+    import random
+    random.seed(batch_number * 17 + (0 if language == "FA" else 1))
+    for _ in range(7):
+        r = random.randint(60, 200)
+        x = random.randint(-80, width + 80)
+        y = random.randint(-80, height + 80)
+        overlay = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+        od = ImageDraw.Draw(overlay)
+        od.ellipse([x - r, y - r, x + r, y + r], fill=(*accent, 14))
+        img = Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB")
+        draw = ImageDraw.Draw(img)
 
-    rectangle(pixels, 36, 173, 504, 480, (15, 23, 42))
-    rectangle(pixels, 36, 173, 44, 480, highlight)
-    draw_text(pixels, f"WEB DESIGN / {language}", 68, 209, 3, highlight)
-    draw_text(pixels, f"DAILY INSIGHT {batch_number + 1:02d}", 68, 249, 2, (148, 163, 184))
-    draw_text(pixels, "@MBWEBDES", 68, 276, 2, highlight)
-    for index, line in enumerate(wrap_title(topic)):
-        draw_text(pixels, line, 68, 306 + index * 47, 4, (248, 250, 252))
-    draw_text(pixels, "DESIGN WITH PURPOSE", 68, 431, 2, (203, 213, 225))
-    rectangle(pixels, 68, 459, 164, 465, accent)
-    draw_text(pixels, "___________ MB ____________", 112, 504, 2, highlight)
+    # Top accent bar
+    draw.rectangle([0, 0, width, 14], fill=accent)
 
-    raw = bytearray()
-    stride = WIDTH * 3
-    for y in range(HEIGHT):
-        raw.append(0)
-        raw.extend(pixels[y * stride:(y + 1) * stride])
-    return (
-        b"\x89PNG\r\n\x1a\n"
-        + png_chunk(b"IHDR", struct.pack(">2I5B", WIDTH, HEIGHT, 8, 2, 0, 0, 0))
-        + png_chunk(b"IDAT", zlib.compress(bytes(raw), level=8))
-        + png_chunk(b"IEND", b"")
+    # Topic badge
+    badge_font = load_font("Vazirmatn-Bold.ttf", 28)
+    icon = TOPIC_ICONS.get(topic, "●")
+    badge_text = f"{icon}  {topic}"
+    bbox = draw.textbbox((0, 0), badge_text, font=badge_font)
+    tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
+    bx, by = 60, 70
+    pad_x, pad_y = 28, 14
+    draw.rounded_rectangle(
+        [bx, by, bx + tw + pad_x * 2, by + th + pad_y * 2],
+        radius=32,
+        fill=accent,
     )
+    draw.text((bx + pad_x, by + pad_y - 2), badge_text, font=badge_font, fill=(15, 23, 42))
+
+    # Language badge (small)
+    lang_font = load_font("Vazirmatn-Bold.ttf", 22)
+    lang_text = "فارسی" if language == "FA" else "ENGLISH"
+    lbbox = draw.textbbox((0, 0), lang_text, font=lang_font)
+    ltw = lbbox[2] - lbbox[0]
+    draw.rounded_rectangle(
+        [width - 60 - ltw - 36, 70, width - 60, 70 + 44],
+        radius=22,
+        fill=(30, 41, 59),
+    )
+    draw.text((width - 60 - ltw - 18, 78), lang_text, font=lang_font, fill=accent)
+
+    # Main title area
+    title_font = load_font("Vazirmatn-Bold.ttf", 52)
+    # For English we use the topic, for FA we also use topic (posts have separate titles in caption)
+    display_title = topic
+
+    lines = wrap_text(display_title, title_font, width - 140, draw)
+    y = 280
+    for line in lines[:3]:
+        bbox = draw.textbbox((0, 0), line, font=title_font)
+        tw = bbox[2] - bbox[0]
+        # Center for modern look
+        x = (width - tw) // 2
+        draw.text((x, y), line, font=title_font, fill=palette["text"])
+        y += 70
+
+    # Accent line under title
+    y += 20
+    line_w = 180
+    draw.rectangle([(width - line_w) // 2, y, (width + line_w) // 2, y + 5], fill=accent)
+
+    # Daily insight number
+    num_font = load_font("Vazirmatn-Regular.ttf", 26)
+    num_text = f"Daily Insight  ·  {batch_number + 1:02d} / 15"
+    nbbox = draw.textbbox((0, 0), num_text, font=num_font)
+    ntw = nbbox[2] - nbbox[0]
+    draw.text(((width - ntw) // 2, y + 40), num_text, font=num_font, fill=palette["muted"])
+
+    # Bottom brand bar
+    draw.rectangle([0, height - 110, width, height], fill=(10, 15, 30))
+    brand_font = load_font("Vazirmatn-Bold.ttf", 28)
+    brand = "MB Web Design  •  @MbWebDes"
+    bbbox = draw.textbbox((0, 0), brand, font=brand_font)
+    btw = bbbox[2] - bbbox[0]
+    draw.text(((width - btw) // 2, height - 75), brand, font=brand_font, fill=palette["muted"])
+
+    # Small accent dots
+    draw.ellipse([width - 90, height - 80, width - 70, height - 60], fill=accent)
+    draw.ellipse([70, height - 80, 90, height - 60], fill=accent)
+
+    # Convert to PNG bytes
+    buffer = io.BytesIO()
+    img.save(buffer, format="PNG", optimize=True)
+    return buffer.getvalue()
 
 
-def send_photo(token, chat_id, caption, photo):
+def send_photo(token, chat_id, caption, photo_bytes):
     boundary = "----WebDesignBotBoundary"
     fields = {
         "chat_id": chat_id,
         "caption": caption,
+        "parse_mode": "HTML",
     }
     body = bytearray()
     for name, value in fields.items():
@@ -215,9 +207,9 @@ def send_photo(token, chat_id, caption, photo):
         body.extend(value.encode("utf-8"))
         body.extend(b"\r\n")
     body.extend(f"--{boundary}\r\n".encode())
-    body.extend(b'Content-Disposition: form-data; name="photo"; filename="web-design-tip.png"\r\n')
+    body.extend(b'Content-Disposition: form-data; name="photo"; filename="poster.png"\r\n')
     body.extend(b"Content-Type: image/png\r\n\r\n")
-    body.extend(photo)
+    body.extend(photo_bytes)
     body.extend(f"\r\n--{boundary}--\r\n".encode())
 
     request = urllib.request.Request(
@@ -227,13 +219,13 @@ def send_photo(token, chat_id, caption, photo):
         method="POST",
     )
     try:
-        with urllib.request.urlopen(request, timeout=30) as response:
+        with urllib.request.urlopen(request, timeout=45) as response:
             result = json.loads(response.read())
     except urllib.error.HTTPError as error:
         details = error.read().decode("utf-8", errors="replace")
         raise RuntimeError(f"Telegram returned HTTP {error.code}: {details}") from error
     except urllib.error.URLError as error:
-        raise RuntimeError(f"Could not reach the Telegram Bot API: {error.reason}") from error
+        raise RuntimeError(f"Could not reach Telegram: {error.reason}") from error
     if not result.get("ok"):
         raise RuntimeError(f"Telegram rejected the post: {result}")
 
@@ -248,7 +240,7 @@ def main():
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
     if not token:
-        raise RuntimeError("Set the TELEGRAM_BOT_TOKEN GitHub Actions secret before enabling the bot.")
+        raise RuntimeError("Set the TELEGRAM_BOT_TOKEN GitHub Actions secret.")
     if not chat_id:
         raise RuntimeError("TELEGRAM_CHAT_ID is missing.")
 
@@ -270,11 +262,12 @@ def main():
     batch_number = state["next_batch"]
     topic_index = (now.timetuple().tm_yday * 15 + batch_number) % len(posts)
     post = posts[topic_index]
+
     for language, title_key, body_key, tags in (
-        ("FA", "fa_title", "fa_body", "#طراحی_وب #رابط_کاربری"),
-        ("EN", "en_title", "en_body", "#WebDesign #UIUX"),
+        ("FA", "fa_title", "fa_body", "#طراحی_وب #رابط_کاربری #UIUX"),
+        ("EN", "en_title", "en_body", "#WebDesign #UIUX #DesignTips"),
     ):
-        caption = f"{post[title_key]}\n\n{post[body_key]}\n\n{tags}"
+        caption = f"<b>{post[title_key]}</b>\n\n{post[body_key]}\n\n{tags}"
         poster = create_poster(post["topic"], batch_number, language)
         send_photo(token, chat_id, caption, poster)
         print(f"Published {language} post for {post['topic']}.")
