@@ -1,212 +1,282 @@
 [
   {
-    "topic": "Visual hierarchy",
-    "fa_title": "سلسله‌مراتب بصری؛ راهنمای نگاه کاربر",
-    "fa_body": "در یک صفحه، همه عناصر نباید به یک اندازه توجه بگیرند. با اندازه، وزن قلم و فاصله، ابتدا مهم‌ترین پیام و سپس اقدام بعدی را برجسته کنید. طرح را کوچک کنید؛ اگر اولویت‌ها هنوز روشن‌اند، سلسله‌مراتب شما کار می‌کند.",
-    "en_title": "Visual hierarchy guides the eye",
-    "en_body": "Not every element should compete for attention. Use size, type weight, and spacing to lead with the key message, then the next action. Shrink the layout: if priorities still read clearly, the hierarchy is working."
+    "topic": "Agentic tool-call visibility",
+    "fa_title": "نمایش شفاف فراخوانی ابزارها توسط ایجنت",
+    "fa_body": "وقتی ایجنت هوش مصنوعی سراغ جست‌وجو، پایگاه داده یا API می‌رود، خلاصه عمل را نشان دهید تا کاربر بفهمد پاسخ از کجا آمده است.",
+    "en_title": "Show agent tool calls clearly",
+    "en_body": "When an AI agent queries search, a database, or an API, surface a concise summary so users understand the grounding."
   },
   {
-    "topic": "Whitespace",
-    "fa_title": "فضای خالی، بخشی از طراحی است",
-    "fa_body": "فضای خالی عنصر اضافه نیست؛ رابطه میان محتواها را روشن می‌کند. اطراف بخش‌های مهم فضای تنفس بدهید و فاصله‌های تکرارشونده بسازید. پیش از افزودن یک خط یا آیکون دیگر، بررسی کنید آیا فاصله‌گذاری مسئله را حل می‌کند.",
-    "en_title": "Whitespace is part of the design",
-    "en_body": "Whitespace is not wasted space; it clarifies how content relates. Give important sections room to breathe and use a consistent spacing scale. Before adding another line or icon, see whether spacing solves the problem."
+    "topic": "Cancelable AI pipelines",
+    "fa_title": "امکان لغو فوری عملیات‌های طولانی AI",
+    "fa_body": "دکمه توقف را هم‌زمان با پاک‌سازی درخواست‌های پس‌زمینه قرار دهید تا کاربر در صورت انحراف مدل، زمان و توکن هدر ندهد.",
+    "en_title": "Cancelable long-running AI tasks",
+    "en_body": "Pair stop controls with request cancellation so users can abort off-track runs before wasting time or tokens."
   },
   {
-    "topic": "Accessible contrast",
-    "fa_title": "کنتراست رنگ را قابل‌خواندن نگه دارید",
-    "fa_body": "متن خاکستری کم‌رنگ روی پس‌زمینه سفید ظریف به نظر می‌رسد، اما برای بسیاری خوانا نیست. کنتراست متن و پس‌زمینه را با ابزارهای سنجش بررسی کنید و وضعیت را فقط با رنگ نشان ندهید؛ از متن یا آیکون هم کمک بگیرید.",
-    "en_title": "Make color contrast readable",
-    "en_body": "Pale gray on white may look subtle but can be hard to read. Check foreground/background contrast with an accessibility tool, and never communicate status by color alone—add a label or icon."
+    "topic": "Context window budget indicators",
+    "fa_title": "نشانگر بودجه پنجره زمینه در چت",
+    "fa_body": "در ابزارهای تحلیلی یا کدنویسی، پر شدن زمینه را اطلاع دهید تا کاربر بداند چه بخش‌هایی ممکن است از یاد مدل برود.",
+    "en_title": "Context-window budget indicators",
+    "en_body": "In coding or research workspaces, warn when context fills up so users know what details may drop out."
   },
   {
-    "topic": "Color systems",
-    "fa_title": "پالت رنگی را به نقش‌ها وصل کنید",
-    "fa_body": "به‌جای انتخاب رنگ‌های پراکنده، برای پس‌زمینه، متن، مرزها و اقدام اصلی نقش تعریف کنید. سپس رنگ‌های برند را در همان سیستم قرار دهید. این روش هم انسجام رابط را بیشتر می‌کند و هم تغییر تم را ساده‌تر.",
-    "en_title": "Give every color a role",
-    "en_body": "Instead of collecting unrelated swatches, define roles for surfaces, text, borders, and primary actions. Map brand colors into that system. The result is a more consistent interface and an easier path to theming."
+    "topic": "Deterministic seed controls",
+    "fa_title": "کنترل تکرارپذیری در تولید تصویر و متن",
+    "fa_body": "برای پروژه‌هایی که نیاز به بازآفرینی نتیجه دارند، امکان قفل کردن seed یا نسخه مدل را در تنظیمات پیشرفته بگذارید.",
+    "en_title": "Reproducibility controls for AI outputs",
+    "en_body": "Expose seed locking or model pinning in advanced settings when teams need repeatable iterations."
   },
   {
-    "topic": "Typography",
-    "fa_title": "تایپوگرافی، ابزار تجربه کاربری",
-    "fa_body": "برای متن‌های طولانی، اندازه مناسب و فاصله خطوط کافی انتخاب کنید. تعداد وزن‌های قلم را محدود نگه دارید و تیترها را با مقیاس مشخص بسازید. خوانایی را روی موبایل و با محتوای واقعی بسنجید، نه فقط متن نمونه.",
-    "en_title": "Typography is a UX tool",
-    "en_body": "Give long-form text a comfortable size and line height. Limit the number of type weights and build headings from a deliberate scale. Test readability on mobile with real copy, not placeholder text."
+    "topic": "AI-assisted copy variants",
+    "fa_title": "مقایسه هم‌زمان چند نسخه تیتر با AI",
+    "fa_body": "به‌جای یک متن مطلق، ۳ تیتر با زاویه دید متفاوت (مستقیم، فنی، کوتاه) تولید کنید تا انتخاب بر اساس هدف صفحه باشد.",
+    "en_title": "Side-by-side AI copy angles",
+    "en_body": "Generate distinct angles—direct, technical, concise—rather than one final line so selection fits the page goal."
   },
   {
-    "topic": "Mobile-first design",
-    "fa_title": "طراحی موبایل‌محور را جدی بگیرید",
-    "fa_body": "از کوچک‌ترین صفحه شروع کنید: محتواهای ضروری، ترتیب خواندن و اقدام اصلی را مشخص کنید. سپس فضا را برای نمایشگر بزرگ‌تر گسترش دهید. این کار کمک می‌کند نسخه موبایل به یک دسکتاپ فشرده و دشوار تبدیل نشود.",
-    "en_title": "Start with the mobile experience",
-    "en_body": "Begin with the smallest screen: identify essential content, reading order, and the primary action. Then expand the layout for larger screens. This avoids turning mobile into a cramped desktop design."
+    "topic": "Zero-shot vs few-shot UI",
+    "fa_title": "هدایت مدل با نمونه‌های داخلی در فرم",
+    "fa_body": "در فیلدهای دسته‌بندی یا استخراج داده، ۲ مثال واقعی از ورودی و خروجی بگذارید تا دقت مدل بدون آموزش اضافه بالا برود.",
+    "en_title": "Inline few-shot examples in UI",
+    "en_body": "Include two realistic input-output examples in extraction forms to lift accuracy without extra setup."
   },
   {
-    "topic": "CSS Grid",
-    "fa_title": "CSS Grid برای چیدمان دوبعدی",
-    "fa_body": "وقتی هم ردیف‌ها و هم ستون‌ها اهمیت دارند، Grid انتخاب روشنی است. با `grid-template-columns: repeat(3, minmax(0, 1fr))` ستون‌های هم‌اندازه بسازید و با breakpoint مناسب تعدادشان را کم کنید.",
-    "en_title": "Use CSS Grid for two-dimensional layouts",
-    "en_body": "When both rows and columns matter, Grid is a natural fit. Start with `grid-template-columns: repeat(3, minmax(0, 1fr))`, then reduce the column count at a content-driven breakpoint."
+    "topic": "Safety refusal tone",
+    "fa_title": "لحن محترمانه و مفید در رد درخواست‌ها",
+    "fa_body": "اگر درخواست مجاز نیست، بدون سرزنش توضیح دهید چه مرزی رعایت شده و در صورت امکان، جایگزین ایمن پیشنهاد دهید.",
+    "en_title": "Constructive AI refusal copy",
+    "en_body": "State policy limits plainly without lecturing, and offer a safe alternative whenever appropriate."
   },
   {
-    "topic": "Flexbox",
-    "fa_title": "Flexbox برای ردیف‌ها و هم‌ترازی",
-    "fa_body": "برای نوار ابزار، گروه دکمه‌ها یا چیدمان یک‌بعدی، Flexbox را امتحان کنید. `display: flex; gap: 1rem; align-items: center;` معمولاً از marginهای پراکنده ساده‌تر و قابل‌نگهداری‌تر است.",
-    "en_title": "Reach for Flexbox for one-dimensional layouts",
-    "en_body": "Toolbars, button groups, and single-axis layouts are good Flexbox use cases. `display: flex; gap: 1rem; align-items: center;` is often clearer and easier to maintain than scattered margins."
+    "topic": "Semantic search query chips",
+    "fa_title": "پیشنهاد عبارت‌های معنایی در جست‌وجو",
+    "fa_body": "در جست‌وجوی برداری، فیلترهای استخراج‌شده از جمله کاربر را به شکل چیپ قابل‌حذف نشان دهید تا خطای برداشت اصلاح شود.",
+    "en_title": "Editable semantic filter chips",
+    "en_body": "Render filters inferred from natural language as removable chips so users can correct misunderstandings fast."
   },
   {
-    "topic": "Semantic HTML",
-    "fa_title": "HTML معنایی از ابتدا درست بسازید",
-    "fa_body": "برای ساختار صفحه از `header`، `nav`، `main` و `footer` استفاده کنید و دکمه را با `button` بسازید، نه یک `div` قابل‌کلیک. معنای درست، دسترس‌پذیری و نگهداری کد را بهتر می‌کند.",
-    "en_title": "Build with semantic HTML",
-    "en_body": "Use `header`, `nav`, `main`, and `footer` to describe page structure. Use a `button` for an action instead of a clickable `div`. Correct semantics improve accessibility and maintainability."
+    "topic": "AI-generated alt text review",
+    "fa_title": "بازبینی متن جایگزین ساخته‌شده با AI",
+    "fa_body": "توضیح خودکار تصاویر را به‌عنوان پیش‌نویس علامت بزنید و نام‌های خاص، اعداد و هدف تصویر را پیش از انتشار تایید کنید.",
+    "en_title": "Review AI-generated alt text",
+    "en_body": "Treat auto-generated alt text as a draft; verify proper nouns, numbers, and intent before publishing."
   },
   {
-    "topic": "JavaScript interactions",
-    "fa_title": "تعامل‌های JavaScript را قابل‌دسترس بسازید",
-    "fa_body": "برای کنترل‌های سفارشی، وضعیت را فقط در ظاهر نگه ندارید. تغییر باز و بسته بودن را با `aria-expanded` اعلام کنید، امکان کار با صفحه‌کلید را بسنجید و پس از تعامل، بازخورد روشن نشان دهید.",
-    "en_title": "Make JavaScript interactions accessible",
-    "en_body": "Do not keep custom control state only in its visual appearance. Reflect disclosure state with `aria-expanded`, support keyboard use, and provide clear feedback after an interaction."
+    "topic": "Model routing transparency",
+    "fa_title": "انتخاب خودکار مدل با توضیح کوتاه",
+    "fa_body": "اگر سیستم بین مدل سبک و سنگین جابه‌جا می‌شود، دلیل انتخاب را در یک برچسب کوتاه یا tooltip قابل‌دسترس بیاورید.",
+    "en_title": "Transparent model routing cues",
+    "en_body": "When routing between fast and heavy models, surface a brief badge or tooltip explaining the trade-off."
   },
   {
-    "topic": "Accessibility",
-    "fa_title": "دسترس‌پذیری را به پایان پروژه موکول نکنید",
-    "fa_body": "از همان ابتدا ترتیب تیترها، متن جایگزین تصاویر و امکان استفاده با صفحه‌کلید را بررسی کنید. یک دور آزمایش با Tab و تمرکز قابل‌مشاهده، مشکلات مهمی را پیش از انتشار آشکار می‌کند.",
-    "en_title": "Accessibility belongs in every design pass",
-    "en_body": "Check heading order, meaningful image alternatives, and keyboard access from the start. A quick Tab-through with visible focus can reveal important issues before launch."
+    "topic": "Core Web Vitals INP focus",
+    "fa_title": "بهینه‌سازی پاسخ‌گویی تعاملی (INP)",
+    "fa_body": "کارهای سنگین جاوااسکریپت را از thread اصلی خارج کنید تا کلیک روی منو، تب یا دکمه با تاخیر محسوس همراه نباشد.",
+    "en_title": "Optimize interaction latency (INP)",
+    "en_body": "Yield long JavaScript tasks off the main thread so taps, toggles, and menus respond without sluggishness."
   },
   {
-    "topic": "Usable forms",
-    "fa_title": "فرم خوب، خطا را قابل‌حل می‌کند",
-    "fa_body": "برچسب هر ورودی را همیشه قابل‌مشاهده نگه دارید، قالب مورد انتظار را توضیح دهید و خطا را کنار همان فیلد با راه‌حل بیان کنید. کاربر نباید برای فهمیدن اشتباه خود حدس بزند.",
-    "en_title": "Design forms that help people recover",
-    "en_body": "Keep each field label visible, explain the expected format, and place actionable error guidance beside the field. People should not have to guess what went wrong."
+    "topic": "LCP asset prioritization",
+    "fa_title": "اولویت‌دهی به عنصر اصلی صفحه (LCP)",
+    "fa_body": "تصویر یا تیتر قهرمان را lazy-load نکنید و برای مهم‌ترین منبع بصری از `fetchpriority=\"high\"` استفاده کنید.",
+    "en_title": "Prioritize the LCP hero asset",
+    "en_body": "Never lazy-load above-the-fold hero media; pair critical assets with `fetchpriority=\"high\"` when appropriate."
   },
   {
-    "topic": "UX research",
-    "fa_title": "پیش از طراحی، سؤال درست بپرسید",
-    "fa_body": "به‌جای پرسیدن «این طرح را دوست دارید؟»، از کاربر بخواهید یک کار واقعی را انجام دهد و مسیرش را توضیح دهد. مشاهده رفتار واقعی، نقاط ابهام را بهتر از سلیقه‌سنجی کلی نشان می‌دهد.",
-    "en_title": "Ask better questions in UX research",
-    "en_body": "Instead of asking whether someone likes a design, ask them to complete a real task and talk through the process. Observed behavior exposes friction better than general preference questions."
+    "topic": "Zero-CLS skeleton sizing",
+    "fa_title": "جلوگیری از پرش چیدمان در محتوای پویا",
+    "fa_body": "برای تبلیغات، بنرها و ویجت‌های AI ارتفاع رزرو شده یا `contain-intrinsic-size` تعریف کنید تا صفحه حین خواندن نپرد.",
+    "en_title": "Prevent CLS in dynamic slots",
+    "en_body": "Reserve heights or set `contain-intrinsic-size` for embeds and AI cards so reading flow stays steady."
   },
   {
-    "topic": "Responsive breakpoints",
-    "fa_title": "breakpoint را بر اساس محتوا انتخاب کنید",
-    "fa_body": "نقطه شکست را صرفاً از روی مدل دستگاه تعیین نکنید. عرض را کم کنید تا زمانی که متن، ناوبری یا کارت‌ها دیگر راحت نیستند؛ همان‌جا layout را تغییر دهید.",
-    "en_title": "Choose breakpoints where content needs them",
-    "en_body": "Do not choose breakpoints only by device labels. Narrow the viewport until copy, navigation, or cards stop working comfortably—then change the layout."
+    "topic": "Accessible modal dialogs",
+    "fa_title": "دیالوگ‌های مودال استاندارد و کیبوردی",
+    "fa_body": "فوکوس را داخل مودال قفل کنید، با `Escape` بستن را ممکن سازید و پس از بسته شدن، فوکوس را به دکمه آغازگر برگردانید.",
+    "en_title": "Accessible modal dialog mechanics",
+    "en_body": "Trap focus inside dialogs, support `Escape` dismissal, and restore focus to the trigger on close."
   },
   {
-    "topic": "Web performance",
-    "fa_title": "سرعت سایت بخشی از تجربه طراحی است",
-    "fa_body": "تصاویر را متناسب با اندازه نمایش خروجی بگیرید، ابعادشان را مشخص کنید و محتوای خارج از دید را lazy-load کنید. پس از هر تغییر بصری، عملکرد را دوباره اندازه بگیرید.",
-    "en_title": "Performance is part of the design",
-    "en_body": "Serve images at appropriate sizes, declare their dimensions, and lazy-load off-screen content. Measure performance again after visual changes; a polished page should still feel fast."
+    "topic": "Skip links for navigation",
+    "fa_title": "لینک پرش به محتوای اصلی",
+    "fa_body": "در ابتدای صفحه یک لینک پرش به `#main` قرار دهید تا کاربران صفحه‌کلید و صفحه‌خوان مجبور به عبور از هدر تکراری نشوند.",
+    "en_title": "Skip links for keyboard users",
+    "en_body": "Add a focus-visible skip link to `#main` so keyboard and screen-reader users bypass repeated headers."
   },
   {
-    "topic": "AI design tools",
-    "fa_title": "خروجی ابزار هوش مصنوعی را بازبینی کنید",
-    "fa_body": "ابزارهای هوش مصنوعی می‌توانند برای ایده‌پردازی و نسخه اولیه مفید باشند، اما خروجی را از نظر دقت، مجوز استفاده، دسترس‌پذیری و تناسب با نیاز پروژه بررسی کنید. تصمیم نهایی با طراح است.",
-    "en_title": "Review AI-generated design work",
-    "en_body": "AI tools can help with ideation and first drafts, but review output for accuracy, usage rights, accessibility, and fit with the brief. The designer remains responsible for the final decision."
+    "topic": "ARIA live regions",
+    "fa_title": "اعلام تغییرات زنده با ARIA live",
+    "fa_body": "پیام‌های وضعیت مثل ذخیره خودکار یا اتمام تولید متن را با `aria-live` مناسب اعلام کنید تا بدون اسکرین‌ریدر هم گم نشوند.",
+    "en_title": "Announce updates with ARIA live",
+    "en_body": "Expose autosave notices and completion states via polite live regions without spamming interruptions."
   },
   {
-    "topic": "Better AI prompts",
-    "fa_title": "برای ابزار AI، زمینه و محدودیت بدهید",
-    "fa_body": "در prompt، مخاطب، هدف صفحه، محتوای ضروری و محدودیت برند را مشخص کنید. سپس خروجی را با معیارهای روشن ارزیابی و اصلاح کنید؛ prompt دقیق‌تر جای شناخت کاربر را نمی‌گیرد.",
-    "en_title": "Give AI tools context and constraints",
-    "en_body": "Include the audience, page goal, required content, and brand constraints in a prompt. Evaluate and refine the result against clear criteria; a better prompt does not replace user understanding."
+    "topic": "Form autocomplete hygiene",
+    "fa_title": "تنظیم صحیح autocomplete در فرم‌ها",
+    "fa_body": "مقدارهای استاندارد مثل `email`، `given-name` و `one-time-code` را دقیق بنویسید تا پر کردن خودکار در موبایل درست کار کند.",
+    "en_title": "Accurate form autocomplete tokens",
+    "en_body": "Use standard tokens like `email`, `given-name`, and `one-time-code` so mobile autofill works reliably."
   },
   {
-    "topic": "Figma components",
-    "fa_title": "کامپوننت‌های Figma را برای تغییر طراحی کنید",
-    "fa_body": "variantها را برای تفاوت‌های معنادار بسازید، نام‌گذاری را قابل‌فهم نگه دارید و از propertyهای اضافی دوری کنید. کامپوننت خوب استفاده مجدد را ساده می‌کند، نه اینکه هر حالت را پیچیده‌تر کند.",
-    "en_title": "Make Figma components easy to change",
-    "en_body": "Create variants for meaningful differences, use clear names, and avoid unnecessary properties. A good component makes reuse simpler instead of making every state harder to understand."
+    "topic": "Touch target sizing",
+    "fa_title": "اندازه کافی برای نواحی لمسی موبایل",
+    "fa_body": "دکمه‌ها و لینک‌های فشرده را با padding یا hit-area مناسب بزرگ کنید تا در صفحه لمسی خطای کلیک رخ ندهد.",
+    "en_title": "Generous mobile touch targets",
+    "en_body": "Give compact controls enough padding or hit area to prevent mis-taps on touchscreens."
   },
   {
-    "topic": "Design tokens",
-    "fa_title": "با design tokenها انسجام بسازید",
-    "fa_body": "رنگ‌ها، فاصله‌ها و شعاع گوشه‌ها را به مقدارهای نام‌گذاری‌شده تبدیل کنید. یک منبع مشترک، اصلاح سیستم را سریع‌تر می‌کند و اختلاف میان فایل طراحی و CSS را کاهش می‌دهد.",
-    "en_title": "Use design tokens for consistency",
-    "en_body": "Turn colors, spacing, and corner radii into named values. A shared source makes system-wide changes faster and reduces drift between design files and CSS."
+    "topic": "Fluid typography with clamp",
+    "fa_title": "تایپوگرافی سیال با تابع clamp()",
+    "fa_body": "اندازه تیترها را با `clamp(min, preferred, max)` تنظیم کنید تا بین موبایل و دسکتاپ بدون پرش ناگهانی تغییر کنند.",
+    "en_title": "Fluid type scales with clamp()",
+    "en_body": "Use `clamp(min, preferred, max)` so headings scale smoothly across viewports without jarring jumps."
   },
   {
-    "topic": "Calls to action",
-    "fa_title": "اقدام اصلی را با متن روشن بنویسید",
-    "fa_body": "دکمه‌ای با عنوان «ارسال درخواست» از «ادامه» دقیق‌تر است، چون نتیجه را پیشاپیش توضیح می‌دهد. برای هر بخش یک اقدام اصلی مشخص کنید و آن را با سلسله‌مراتب بصری برجسته سازید.",
-    "en_title": "Make the primary action specific",
-    "en_body": "“Send your request” communicates more than “Continue” because it sets expectations. Give each section one clear primary action and support it with visual hierarchy."
+    "topic": "Sticky headers without bloat",
+    "fa_title": "هدر چسبنده سبک و کم‌ارتفاع",
+    "fa_body": "نوار بالای ثابت را کوتاه و خلوت نگه دارید و از سایه‌ها یا افکت‌های سنگین که اسکرول را کند می‌کنند پرهیز کنید.",
+    "en_title": "Keep sticky headers compact",
+    "en_body": "Limit fixed header height and avoid heavy compositing effects that degrade scroll smoothness."
   },
   {
-    "topic": "Portfolio case studies",
-    "fa_title": "نمونه‌کار را به داستان حل مسئله تبدیل کنید",
-    "fa_body": "فقط تصویر نهایی را نشان ندهید. مسئله، محدودیت‌ها، تصمیم‌های طراحی و نتیجه قابل‌مشاهده را توضیح دهید. فرایند روشن، ارزش کار شما را برای مشتری بالقوه بهتر بیان می‌کند.",
-    "en_title": "Turn portfolio work into a case study",
-    "en_body": "Do more than show the final screen. Explain the problem, constraints, design decisions, and observable outcome. A clear process helps prospective clients understand your value."
+    "topic": "Table responsiveness strategies",
+    "fa_title": "طراحی جداول بزرگ در نمایشگر کوچک",
+    "fa_body": "در جدول‌های داده، ستون کلیدی را ثابت نگه دارید، اسکرول افقی کنترل‌شده بدهید یا در موبایل به نمای کارتی تبدیل کنید.",
+    "en_title": "Responsive strategies for data tables",
+    "en_body": "Pin key columns, allow controlled horizontal scroll, or switch to structured cards on narrow screens."
   },
   {
-    "topic": "Client briefs",
-    "fa_title": "پروژه را با brief روشن شروع کنید",
-    "fa_body": "هدف کسب‌وکار، مخاطب، صفحات موردنیاز، محتوای آماده، زمان‌بندی و معیار موفقیت را پیش از طراحی ثبت کنید. پرسش‌های روشن در آغاز، از بازکاری و سوءتفاهم در ادامه جلوگیری می‌کند.",
-    "en_title": "Start projects with a clear brief",
-    "en_body": "Record business goals, audience, required pages, available content, timeline, and success measures before design begins. Clear questions up front prevent rework and misunderstandings later."
+    "topic": "Search debouncing and instant hints",
+    "fa_title": "جست‌وجوی آنی با debounce و پیشنهاد",
+    "fa_body": "درخواست‌های جست‌وجو را تا توقف کوتاه تایپ به تاخیر بیندازید و تاریخچه یا دسته‌های پرتکرار را پیش از تایپ نشان دهید.",
+    "en_title": "Debounced search with instant hints",
+    "en_body": "Debounce queries until typing pauses, and surface recent or popular scopes before the first keystroke."
   },
   {
-    "topic": "Project pricing",
-    "fa_title": "قیمت‌گذاری را به دامنه پروژه وصل کنید",
-    "fa_body": "پیش از اعلام قیمت، تعداد صفحه‌ها، امکانات، بازبینی‌ها، تحویل‌ها و پشتیبانی پس از انتشار را مشخص کنید. دامنه شفاف به مشتری کمک می‌کند بداند هزینه دقیقاً شامل چه چیزی است.",
-    "en_title": "Tie project pricing to scope",
-    "en_body": "Define pages, features, revision rounds, deliverables, and post-launch support before quoting. A clear scope helps clients understand exactly what the price includes."
+    "topic": "Error boundaries in UI",
+    "fa_title": "مرز خطا برای جلوگیری از سقوط کل صفحه",
+    "fa_body": "ویجت‌های مستقل مثل نمودار یا چت را در Error Boundary قرار دهید تا خطای یک بخش کل برنامه را از کار نیندازد.",
+    "en_title": "Isolate failures with error boundaries",
+    "en_body": "Wrap charts, embeds, and AI panels in error boundaries so one fault does not crash the whole route."
   },
   {
-    "topic": "Project proposals",
-    "fa_title": "پیشنهاد پروژه را شفاف و قابل‌اقدام بنویسید",
-    "fa_body": "پیشنهاد حرفه‌ای مسئله مشتری، راه‌حل پیشنهادی، دامنه، زمان‌بندی، هزینه و گام بعدی را روشن می‌کند. وعده‌های مبهم را با تحویل‌دادنی‌های مشخص جایگزین کنید.",
-    "en_title": "Write proposals clients can act on",
-    "en_body": "A useful proposal states the client problem, your approach, scope, timeline, price, and next step. Replace vague promises with specific deliverables."
+    "topic": "Graceful offline states",
+    "fa_title": "رفتار محترمانه در قطعی اینترنت",
+    "fa_body": "وضعیت آفلاین را واضح نشان دهید، پیش‌نویس‌ها را محلی نگه دارید و پس از وصل شدن، صف ارسال را همگام کنید.",
+    "en_title": "Graceful offline and reconnect UX",
+    "en_body": "Detect offline states clearly, preserve drafts locally, and replay queued actions once connectivity returns."
   },
   {
-    "topic": "Graphic design consistency",
-    "fa_title": "هویت بصری را در همه اجزا حفظ کنید",
-    "fa_body": "برای آیکون‌ها، تصاویر و عناصر تزئینی سبک مشترک انتخاب کنید؛ مثلاً وزن خط و میزان جزئیات مشابه. ناهمخوانی سبک‌ها حتی با رنگ‌بندی خوب هم حس یکپارچگی را کاهش می‌دهد.",
-    "en_title": "Keep visual assets in one style",
-    "en_body": "Choose a consistent style for icons, images, and decorative elements—such as similar stroke weight and detail. Mixed visual styles can undermine an otherwise coherent palette."
+    "topic": "Content Security Policy basics",
+    "fa_title": "امنیت محتوا با CSP و nonce",
+    "fa_body": "اسکریپت‌های inline را محدود کنید و برای تزریق‌های ضروری از nonce استفاده کنید تا خطر XSS در صفحات پویا کاهش یابد.",
+    "en_title": "Hardening dynamic pages with CSP",
+    "en_body": "Restrict inline scripts with nonces or strict policies to reduce XSS risk on AI-rendered surfaces."
   },
   {
-    "topic": "SEO foundations",
-    "fa_title": "ساختار معنایی به SEO هم کمک می‌کند",
-    "fa_body": "برای هر صفحه عنوان دقیق بنویسید، از headingها با ترتیب منطقی استفاده کنید و متن لینک را توصیفی نگه دارید. این پایه‌ها هم فهم محتوا را برای انسان بهتر می‌کنند و هم به ابزارهای جست‌وجو کمک می‌کنند.",
-    "en_title": "Semantic structure supports SEO",
-    "en_body": "Give each page a specific title, use headings in a logical order, and write descriptive link text. These foundations help people understand content and help search tools interpret it."
+    "topic": "Sanitizing AI HTML and Markdown",
+    "fa_title": "پاک‌سازی خروجی HTML و Markdown مدل",
+    "fa_body": "هرگز خروجی مدل را بدون sanitizer رندر نکنید؛ تگ‌های خطرناک، پروتکل‌های `javascript:` و لینک‌های مشکوک را ببندید.",
+    "en_title": "Sanitize model-generated markup",
+    "en_body": "Never render raw LLM HTML without a strict sanitizer; block dangerous tags and non-safe URL schemes."
   },
   {
-    "topic": "Landing pages",
-    "fa_title": "صفحه فرود را حول یک هدف بسازید",
-    "fa_body": "پیام اصلی، شواهد اعتماد و اقدام بعدی باید با یکدیگر هماهنگ باشند. گزینه‌های اضافی را که توجه را از هدف صفحه منحرف می‌کنند حذف کنید و ادعای ارزش پیشنهادی را مشخص بنویسید.",
-    "en_title": "Give landing pages one clear goal",
-    "en_body": "Align the main message, trust signals, and next action. Remove choices that distract from the page goal, and state the value proposition specifically."
+    "topic": "Structured outputs for UI schemas",
+    "fa_title": "خروجی ساختاریافته برای رندر مطمئن",
+    "fa_body": "برای ساخت کارت، جدول یا فیلتر با AI، از schema معتبر استفاده کنید و در صورت نامعتبر بودن، fallback امن اجرا کنید.",
+    "en_title": "Schema-validated AI UI payloads",
+    "en_body": "Enforce JSON schemas for AI-driven cards and filters, falling back safely whenever validation fails."
   },
   {
-    "topic": "UX microcopy",
-    "fa_title": "microcopy خوب، ابهام را کم می‌کند",
-    "fa_body": "متن کوتاه دکمه، راهنما و پیام خطا را با زبان روزمره و دقیق بنویسید. توضیح دهید چه اتفاقی می‌افتد یا کاربر چه کاری می‌تواند انجام دهد؛ لحن جذاب نباید جای وضوح را بگیرد.",
-    "en_title": "Use microcopy to reduce uncertainty",
-    "en_body": "Write button labels, hints, and errors in precise, everyday language. Explain what will happen or what someone can do next; a friendly tone should never replace clarity."
+    "topic": "Progressive image formats",
+    "fa_title": "انتخاب فرمت مدرن برای تصاویر وب",
+    "fa_body": "برای عکس‌ها از AVIF/WebP و برای آیکون‌های ساده از SVG بهینه‌شده استفاده کنید تا حجم صفحه بدون افت کیفیت کم شود.",
+    "en_title": "Modern image formats and SVG hygiene",
+    "en_body": "Serve AVIF or WebP for photos and clean SVGs for icons to cut payload size without sacrificing sharpness."
   },
   {
-    "topic": "Motion design",
-    "fa_title": "حرکت را با احترام به تنظیمات کاربر بسازید",
-    "fa_body": "انیمیشن باید وضعیت یا رابطه‌ای را توضیح دهد، نه اینکه بی‌دلیل حواس‌پرت کند. برای حرکت‌های غیرضروری، تنظیم `prefers-reduced-motion` را رعایت کنید و نسخه کم‌تحرک ارائه دهید.",
-    "en_title": "Design motion with user preferences in mind",
-    "en_body": "Animation should explain a state or relationship, not distract without purpose. Respect `prefers-reduced-motion` for nonessential motion and provide a reduced-motion experience."
+    "topic": "Print and export parity",
+    "fa_title": "هماهنگی خروجی چاپی و PDF با طراحی",
+    "fa_body": "برای گزارش‌ها و فاکتورهای تولیدشده در وب، استایل `@media print` تعریف کنید تا منوها حذف و صفحه‌بندی درست شود.",
+    "en_title": "Print and export stylesheet parity",
+    "en_body": "Define `@media print` rules for reports and receipts so chrome disappears and page breaks stay clean."
   },
   {
-    "topic": "Design handoff",
-    "fa_title": "تحویل طراحی به توسعه را دقیق انجام دهید",
-    "fa_body": "حالت‌های hover، focus، loading، خطا و محتوای بلند را مشخص کنید. فاصله‌ها و رفتار responsive را مستند کنید تا تیم توسعه مجبور به حدس‌زدن جزئیات تجربه نباشد.",
-    "en_title": "Make design handoff actionable",
-    "en_body": "Specify hover, focus, loading, error, and long-content states. Document spacing and responsive behavior so developers do not have to guess how the experience should work."
+    "topic": "Internationalization date and number UI",
+    "fa_title": "نمایش بومی اعداد، تاریخ و ارز",
+    "fa_body": "قالب اعداد، تقویم و واحد پول را بر اساس locale کاربر فرمت کنید و در متن‌های دو‌زبانه ابهام جهت را از بین ببرید.",
+    "en_title": "Locale-aware dates, numbers, and currency",
+    "en_body": "Format calendars, numerals, and currencies per user locale while preventing direction confusion in mixed copy."
+  },
+  {
+    "topic": "Feature flags and gradual rollouts",
+    "fa_title": "انتشار تدریجی قابلیت‌های AI با پرچم",
+    "fa_body": "ویژگی‌های جدید را پشت feature flag بگذارید و با درصد کم به کاربران واقعی بدهید تا خطاهای کیفی سریع مهار شوند.",
+    "en_title": "Gradual AI rollouts with feature flags",
+    "en_body": "Gate new AI workflows behind flags and ramp cohorts gradually to catch quality regressions early."
+  },
+  {
+    "topic": "Feedback loops with reason tags",
+    "fa_title": "بازخورد لایک/دیسلایک همراه با برچسب علت",
+    "fa_body": "پس از امتیاز منفی به پاسخ AI، گزینه‌های کوتاه مثل «ناقص»، «نادرست» یا «نامرتبط» بدهید تا داده‌های اصلاحی مفید شوند.",
+    "en_title": "Actionable AI feedback reason chips",
+    "en_body": "Follow thumbs-down actions with quick reasons—inaccurate, stale, off-target—to gather usable tuning data."
+  },
+  {
+    "topic": "Comparison matrices over walls of text",
+    "fa_title": "جدول مقایسه به‌جای توضیح طولانی",
+    "fa_body": "وقتی AI چند ابزار، پلن یا مدل را می‌سنجد، معیارهای مشترک را در جدول ستون‌بندی کنید تا تصمیم‌گیری سریع شود.",
+    "en_title": "Comparison tables over prose walls",
+    "en_body": "When AI compares tools, tiers, or models, align shared criteria in a scannable matrix."
+  },
+  {
+    "topic": "Contextual undo in editors",
+    "fa_title": "بازگشت سریع پس از اعمال تغییر AI",
+    "fa_body": "پس از بازنویسی یا خلاصه‌سازی خودکار، یک Undo تک‌کلیکی و نسخه قبلی قابل‌مشاهده نگه دارید تا ترس از آزمایش کم شود.",
+    "en_title": "One-click undo for AI mutations",
+    "en_body": "Keep an instant undo and snapshot after AI rewrites so users feel safe experimenting."
+  },
+  {
+    "topic": "Rate-limit and queue communication",
+    "fa_title": "اعلام شفاف صف و محدودیت نرخ",
+    "fa_body": "در زمان ترافیک بالا، جایگاه تقریبی یا زمان انتظار را نشان دهید و به جای خطای خشک، دکمه تلاش مجدد هوشمند بگذارید.",
+    "en_title": "Clear queue and rate-limit UX",
+    "en_body": "Show approximate wait cues during spikes and replace harsh errors with smart retry controls."
+  },
+  {
+    "topic": "Breadcrumb clarity in deep apps",
+    "fa_title": "مسیرنمای دقیق در صفحات تودرتو",
+    "fa_body": "در داشبوردها و مستندات، breadcrumb را همراه با محدودیت طول و منوی پرش سریع بسازید تا بازگشت به سطوح بالا ساده باشد.",
+    "en_title": "Breadcrumbs for deep workspaces",
+    "en_body": "Pair truncated breadcrumbs with quick-jump menus so users can step back through nested views effortlessly."
+  },
+  {
+    "topic": "Semantic color tokens for states",
+    "fa_title": "توکن‌های رنگی معنایی برای وضعیت‌ها",
+    "fa_body": "موفقیت، هشدار، خطا و اطلاعات را به متغیرهای معنایی وصل کنید تا در تم روشن و تیره هم‌خوانی و کنتراست حفظ شود.",
+    "en_title": "Semantic status tokens across themes",
+    "en_body": "Bind success, warning, error, and info states to semantic tokens so contrast survives light and dark modes."
+  },
+  {
+    "topic": "Copy-to-clipboard confirmation",
+    "fa_title": "بازخورد مطمئن برای دکمه کپی",
+    "fa_body": "پس از کپی کردن کد یا پرامپت، آیکون و متن را موقتاً به «کپی شد» تغییر دهید و در صورت خطای دسترسی، متن را انتخاب کنید.",
+    "en_title": "Reliable copy-to-clipboard feedback",
+    "en_body": "Swap labels briefly to copied state on success, and highlight text as a fallback if clipboard access fails."
+  },
+  {
+    "topic": "Progressive hydration in frameworks",
+    "fa_title": "هیدراته کردن تدریجی کامپوننت‌ها",
+    "fa_body": "بخش‌های تعاملی کم‌اهمیت مثل فوتر یا تب‌های پنهان را دیرتر فعال کنید تا تعامل با بخش اصلی سریع‌تر شروع شود.",
+    "en_title": "Defer non-critical hydration",
+    "en_body": "Delay hydration for below-the-fold or secondary widgets so primary controls become interactive sooner."
+  },
+  {
+    "topic": "Analytics privacy and event naming",
+    "fa_title": "نام‌گذاری استاندارد رویدادهای UX",
+    "fa_body": "رویدادهای کلیک، خطا و پذیرش پیشنهاد AI را با ساختار یکسان ثبت کنید و از ارسال متن خام پرامپت در آنالیتیکس بپرهیزید.",
+    "en_title": "Consistent UX telemetry without leaks",
+    "en_body": "Standardize click, error, and acceptance events while stripping raw prompt payloads from analytics."
   }
 ]
